@@ -1,5 +1,6 @@
 import { areas, generalFaq, services, site } from "@/lib/site";
 import { SITE_URL } from "@/lib/url";
+import { guides } from "@/lib/guides";
 
 export const dynamic = "force-static";
 
@@ -32,6 +33,9 @@ export function GET() {
     "",
     "## Frequently asked questions",
     ...generalFaq.map((f) => `- ${f.q} ${f.a}`),
+    "",
+    "## Guides",
+    ...guides.map((g) => `- [${g.title}](${SITE_URL}/guides/${g.slug}): ${g.description}`),
     "",
     "## Pages",
     `- [Services](${SITE_URL}/services)`,
