@@ -216,16 +216,16 @@ export const services: Service[] = [
 export const ofSlug = (slug: string) => services.find((s) => s.slug === slug)!;
 
 /** Home "What we make" cards, each linking to its service. */
-export const makes: { name: string; label: string; slug: string }[] = [
-  { name: "Signage Letters", label: "Signage", slug: "signage" },
-  { name: "LED Screens", label: "Signage", slug: "signage" },
-  { name: "Flex & Vinyl", label: "Large format", slug: "large-format-printing" },
-  { name: "Vehicle Wraps", label: "Branding", slug: "vehicle-office-branding" },
-  { name: "Exhibition Stands", label: "Events", slug: "exhibition-displays" },
-  { name: "Business Cards", label: "Print", slug: "corporate-print-merchandise" },
-  { name: "Packaging", label: "Packaging", slug: "packaging" },
-  { name: "Uniforms", label: "Uniforms", slug: "uniforms" },
-  { name: "Neon Signs", label: "Signage", slug: "signage" },
+export const makes: { name: string; label: string; slug: string; img: string }[] = [
+  { name: "Signage Letters", label: "Signage", slug: "signage", img: "p15" },
+  { name: "LED Screens", label: "Signage", slug: "signage", img: "p14" },
+  { name: "Flex & Vinyl", label: "Large format", slug: "large-format-printing", img: "p16" },
+  { name: "Vehicle Wraps", label: "Branding", slug: "vehicle-office-branding", img: "p10" },
+  { name: "Exhibition Stands", label: "Events", slug: "exhibition-displays", img: "p21" },
+  { name: "Business Cards", label: "Print", slug: "corporate-print-merchandise", img: "p22" },
+  { name: "Packaging", label: "Packaging", slug: "packaging", img: "p17" },
+  { name: "Uniforms", label: "Uniforms", slug: "uniforms", img: "p4" },
+  { name: "Neon Signs", label: "Signage", slug: "signage", img: "p8" },
 ];
 
 export const strip = ["Signage Letters", "LED Screens", "ACP Cladding", "Neon", "Vehicle Wraps", "UV Printing", "Exhibition Stands", "Uniforms"];

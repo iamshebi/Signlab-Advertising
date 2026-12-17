@@ -362,3 +362,59 @@ export function QuoteForm() {
     </form>
   );
 }
+
+
+/** "What we make" cards: each fills black on hover and a photo of that category follows the cursor (mouse only). */
+export function MakesGrid({ items }: { items: { name: string; label: string; slug: string; img: string }[] }) {
+  const [active, setActive] = useState<number | null>(null);
+  const [fine, setFine] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const target = useRef({ x: 0, y: 0 });
+  const cur = useRef({ x: 0, y: 0 });
+
+  useEffect(() => {
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setFine(mq.matches && !still.matches);
+    let raf = 0;
+    const tick = () => {
+      cur.current.x += (target.current.x - cur.current.x) * 0.14;
+      cur.current.y += (target.current.y - cur.current.y) * 0.14;
+      const dx = target.current.x - cur.current.x;
+      if (box.current) box.current.style.transform = `translate3d(${cur.current.x}px, ${cur.current.y}px, 0) translate(-50%, -50%) rotate(${Math.max(-8, Math.min(8, dx * 0.08))}deg)`;
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  const move = (e: React.MouseEvent) => {
+    target.current = { x: e.clientX, y: e.clientY };
+    if (active === null) cur.current = { x: e.clientX, y: e.clientY };
+  };
+
+  return (
+    <div className="relative" onMouseMove={move} onMouseLeave={() => setActive(null)}>
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+        {items.map((m, i) => (
+          <Link key={m.name} href={`/services/${m.slug}`} onMouseEnter={() => setActive(i)} className={`rv group relative flex min-h-[150px] flex-col justify-between overflow-hidden rounded-[16px] border border-line bg-white p-5 transition-colors duration-500 hover:border-ink hover:bg-ink md:min-h-[200px] md:p-7 ${fine ? "md:cursor-none" : ""}`} style={{ ["--rd" as string]: `${(i % 3) * 0.07}s` }}>
+            <div className="flex items-start justify-between gap-3">
+              <span className="rounded-full bg-soft px-3 py-1 text-[12px] font-semibold text-ink/65 transition-colors duration-500 group-hover:bg-white/10 group-hover:text-white/70">{m.label}</span>
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-soft transition-colors duration-500 group-hover:bg-red group-hover:text-white"><ArrowUp /></span>
+            </div>
+            <p className="text-[21px] font-semibold leading-tight tracking-[-0.02em] transition-colors duration-500 group-hover:text-white md:text-[30px]">{m.name}</p>
+          </Link>
+        ))}
+      </div>
+      {fine && (
+        <div ref={box} aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-50 hidden md:block">
+          <div className={`relative h-[260px] w-[200px] overflow-hidden rounded-[14px] shadow-[0_30px_60px_-20px_rgba(0,0,0,.6)] ring-1 ring-white/10 transition-[opacity,transform] duration-300 ease-out ${active === null ? "scale-75 opacity-0" : "scale-100 opacity-100"}`}>
+            {items.map((m, i) => (
+              <img key={m.name} src={ph(m.img)} alt="" loading="lazy" className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${active === i ? "opacity-100" : "opacity-0"}`} />
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

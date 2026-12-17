@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUp, Nav } from "./client";
+import { ArrowUp, MakesGrid, Nav } from "./client";
 import { LogoBase, MarkBase } from "./ui-logo";
 import { areas, makes, QUOTE_MSG, services, site, steps, strip, wa, why } from "@/lib/site";
 import { library, ph, serviceImg, workItems } from "@/lib/photos";
@@ -99,17 +99,7 @@ export function Makes() {
     <section className="wrap py-20 md:py-28">
       <Tag className="rv">What we make</Tag>
       <h2 className="h2 rv mb-12 mt-5 max-w-[20ch]">From the first card <span className="g">to the full shopfront.</span></h2>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
-        {makes.map((m, i) => (
-          <Link key={m.name} href={`/services/${m.slug}`} className="rv group relative flex min-h-[150px] flex-col justify-between overflow-hidden rounded-[16px] border border-line bg-white p-5 transition-colors duration-500 hover:border-ink md:min-h-[200px] md:p-7" style={{ ["--rd" as string]: `${(i % 3) * 0.07}s` }}>
-            <div className="flex items-start justify-between gap-3">
-              <span className="rounded-full bg-soft px-3 py-1 text-[12px] font-semibold text-ink/65">{m.label}</span>
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-soft transition-colors duration-500 group-hover:bg-red group-hover:text-white"><ArrowUp /></span>
-            </div>
-            <p className="text-[21px] font-semibold leading-tight tracking-[-0.02em] md:text-[30px]">{m.name}</p>
-          </Link>
-        ))}
-      </div>
+      <MakesGrid items={makes} />
     </section>
   );
 }
