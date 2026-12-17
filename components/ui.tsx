@@ -47,23 +47,23 @@ export function Words({ text, grey, className = "", as: As = "p" }: { text: stri
   );
 }
 
-/** Light rounded header card used at the top of every inner page. */
+/** Black rounded header card with a slow red glow, used at the top of every inner page. */
 export function PageHead({ label, title, intro, crumb, children }: { label: string; title: string; intro?: string; crumb: { href: string; name: string }[]; children?: React.ReactNode }) {
   return (
     <section className="px-2.5 pt-2.5 md:px-4">
-      <div className="relative overflow-hidden rounded-[18px] bg-soft md:rounded-[24px]">
-        <div data-parallax="-0.25" className="pointer-events-none absolute -inset-[20%]" aria-hidden="true"><div className="glow absolute inset-0 bg-[radial-gradient(45%_70%_at_95%_10%,rgba(237,28,36,.16),transparent_60%)]" /></div>
-        <MarkBase className="pointer-events-none absolute -right-16 bottom-[-60px] h-[300px] w-auto opacity-[.06] md:h-[460px]" />
+      <div className="relative overflow-hidden rounded-[18px] bg-ink text-white md:rounded-[24px]">
+        <div data-parallax="-0.25" className="pointer-events-none absolute -inset-[20%]" aria-hidden="true"><div className="glow absolute inset-0 bg-[radial-gradient(50%_75%_at_92%_15%,rgba(237,28,36,.45),transparent_60%)]" /></div>
+        <MarkBase className="pointer-events-none absolute -right-16 bottom-[-60px] h-[300px] w-auto opacity-[.07] md:h-[460px]" />
         <div className="relative">
           <Nav />
           <div className="wrap pb-16 pt-10 md:pb-20 md:pt-14">
-            <nav aria-label="Breadcrumb" className="rise text-[13px] text-ink/55">
-              <Link href="/" className="hover:text-ink">Home</Link>
-              {crumb.map((c) => <span key={c.href} className="contents"> / <Link href={c.href} className="hover:text-ink">{c.name}</Link></span>)}
+            <nav aria-label="Breadcrumb" className="rise text-[13px] text-white/60">
+              <Link href="/" className="hover:text-white">Home</Link>
+              {crumb.map((c) => <span key={c.href} className="contents"> / <Link href={c.href} className="hover:text-white">{c.name}</Link></span>)}
             </nav>
-            <Tag className="rise mt-7" >{label}</Tag>
+            <Tag className="rise mt-7 text-white/85">{label}</Tag>
             <h1 className="h1 rise mt-5 max-w-[18ch] text-[clamp(44px,5.3vw,78px)]" style={{ ["--d" as string]: ".08s" }}>{title}</h1>
-            {intro && <p className="rise mt-5 max-w-[58ch] text-[17px] text-ink/60 md:text-[19px]" style={{ ["--d" as string]: ".16s" }}>{intro}</p>}
+            {intro && <p className="rise mt-5 max-w-[58ch] text-[17px] text-white/70 md:text-[19px]" style={{ ["--d" as string]: ".16s" }}>{intro}</p>}
             {children && <div className="rise mt-8" style={{ ["--d" as string]: ".24s" }}>{children}</div>}
           </div>
         </div>

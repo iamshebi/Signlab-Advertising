@@ -35,7 +35,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <PageHead label={`Service ${num}`} title={s.title} intro={s.intro} crumb={[{ href: "/services", name: "Services" }, { href: `/services/${s.slug}`, name: s.title }]}>
         <div className="flex flex-wrap gap-2.5">
           <a href={wa(`Hello Signlab, I would like a quote for ${s.title}.`)} target="_blank" rel="noreferrer" className="btn b-red">Ask for a quote <ArrowUp /></a>
-          <Link href={`/services/${next.slug}`} className="btn b-o">Next service <ArrowUp /></Link>
+          <Link href={`/services/${next.slug}`} className="btn b-w">Next service <ArrowUp /></Link>
         </div>
       </PageHead>
 

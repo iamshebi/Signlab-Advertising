@@ -107,10 +107,10 @@ export function Intro() {
     return () => clearTimeout(t);
   }, []);
   return (
-    <div id="intro" aria-hidden="true" className={`intro fixed inset-0 z-[200] grid place-items-center bg-white ${show ? "" : "intro-done"}`}>
+    <div id="intro" aria-hidden="true" className={`intro fixed inset-0 z-[200] grid place-items-center bg-ink ${show ? "" : "intro-done"}`}>
       <div className="flex items-center gap-4">
         <MarkBase className="intro-mark h-16 w-auto md:h-20" />
-        <div className="overflow-hidden"><LogoWord color="#0a0a0a" className="intro-word h-[46px] w-auto md:h-[58px]" /></div>
+        <div className="overflow-hidden"><LogoWord className="intro-word h-[46px] w-auto md:h-[58px]" /></div>
       </div>
       <span className="intro-bar absolute bottom-0 left-0 h-[3px] bg-red" />
     </div>
@@ -127,7 +127,7 @@ export function PageCurtain() {
     return () => clearTimeout(t);
   }, []);
   if (!on) return null;
-  return <div aria-hidden="true" className="curtain pointer-events-none fixed inset-0 z-[150] bg-soft"><span className="absolute inset-x-0 bottom-0 h-[3px] bg-red" /></div>;
+  return <div aria-hidden="true" className="curtain pointer-events-none fixed inset-0 z-[150] bg-ink"><span className="absolute inset-x-0 bottom-0 h-[3px] bg-red" /></div>;
 }
 
 /** Navigation inside the dark hero card, plus a compact bar that slides in after scrolling. */
@@ -149,7 +149,7 @@ export function Nav() {
 
   const bar = (compact: boolean) => (
     <div className={`flex items-center justify-between gap-6 ${compact ? "h-16" : "h-[84px]"}`}>
-      <Link href="/" aria-label="Signlab Advertising home"><LogoBase className={compact ? "h-9 w-auto" : "h-[42px] w-auto"} /></Link>
+      <Link href="/" aria-label="Signlab Advertising home"><LogoBase className={compact ? "h-9 w-auto" : "h-[42px] w-auto"} word="#ffffff" /></Link>
       <nav className="hidden items-center gap-8 md:flex" aria-label={compact ? "Main, compact" : "Main"}>
         {navLinks.map((l) => {
           const on = path.startsWith(l.href);
@@ -162,10 +162,10 @@ export function Nav() {
         })}
       </nav>
       <div className="flex items-center gap-2.5">
-        <a href={wa(QUOTE_MSG)} target="_blank" rel="noreferrer" className="btn b-red hidden !h-[42px] sm:inline-flex">Get a quote <ArrowUp /></a>
-        <button onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"} className="relative grid h-11 w-11 place-items-center rounded-full border border-ink/20 md:hidden">
-          <span className={`absolute h-[2px] w-5 bg-ink transition duration-500 ${open ? "rotate-45" : "-translate-y-[4px]"}`} />
-          <span className={`absolute h-[2px] w-5 bg-ink transition duration-500 ${open ? "-rotate-45" : "translate-y-[4px]"}`} />
+        <a href={wa(QUOTE_MSG)} target="_blank" rel="noreferrer" className="btn b-w hidden !h-[42px] sm:inline-flex">Get a quote <ArrowUp /></a>
+        <button onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"} className="relative grid h-11 w-11 place-items-center rounded-full border border-white/25 md:hidden">
+          <span className={`absolute h-[2px] w-5 bg-white transition duration-500 ${open ? "rotate-45" : "-translate-y-[4px]"}`} />
+          <span className={`absolute h-[2px] w-5 bg-white transition duration-500 ${open ? "-rotate-45" : "translate-y-[4px]"}`} />
         </button>
       </div>
     </div>
@@ -173,11 +173,11 @@ export function Nav() {
 
   return (
     <>
-      <header className="relative z-20 w-full px-5 text-ink md:px-12">{bar(false)}</header>
-      <div className={`fixed inset-x-0 top-3 z-50 px-3 text-ink transition-all duration-700 [transition-timing-function:var(--ease-out)] md:px-6 ${stuck || open ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-24 opacity-0"}`}>
-        <div className="mx-auto max-w-[1312px] rounded-[16px] border border-line bg-white/90 px-4 shadow-[0_12px_40px_-18px_rgba(0,0,0,.35)] backdrop-blur-md md:px-6">{bar(true)}</div>
+      <header className="relative z-20 w-full px-5 text-white md:px-12">{bar(false)}</header>
+      <div className={`fixed inset-x-0 top-3 z-50 px-3 text-white transition-all duration-700 [transition-timing-function:var(--ease-out)] md:px-6 ${stuck || open ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-24 opacity-0"}`}>
+        <div className="mx-auto max-w-[1312px] rounded-[16px] bg-ink/90 px-4 shadow-[0_12px_40px_-14px_rgba(0,0,0,.55)] backdrop-blur-md md:px-6">{bar(true)}</div>
       </div>
-      <div className={`fixed inset-0 z-40 flex flex-col bg-white px-5 pt-24 text-ink transition-[clip-path] duration-700 [transition-timing-function:var(--ease-out)] md:hidden ${open ? "[clip-path:inset(0_0_0_0)]" : "pointer-events-none [clip-path:inset(0_0_100%_0)]"}`} aria-hidden={!open}>
+      <div className={`fixed inset-0 z-40 flex flex-col bg-ink px-5 pt-24 text-white transition-[clip-path] duration-700 [transition-timing-function:var(--ease-out)] md:hidden ${open ? "[clip-path:inset(0_0_0_0)]" : "pointer-events-none [clip-path:inset(0_0_100%_0)]"}`} aria-hidden={!open}>
         <nav className="flex flex-1 flex-col justify-center gap-1" aria-label="Mobile">
           {[{ href: "/", label: "Home" }, ...navLinks].map((l, i) => (
             <Link key={l.href} href={l.href} tabIndex={open ? 0 : -1} className="flex items-baseline gap-4 py-1 text-[11vw] font-semibold tracking-[-0.03em]" style={{ transition: `opacity .6s ${0.1 + i * 0.05}s, transform .6s ${0.1 + i * 0.05}s`, opacity: open ? 1 : 0, transform: open ? "none" : "translateY(20px)" }}>
@@ -185,7 +185,7 @@ export function Nav() {
             </Link>
           ))}
         </nav>
-        <div className="grid grid-cols-2 gap-3 border-t border-line py-7 text-[15px] text-ink/65">
+        <div className="grid grid-cols-2 gap-3 border-t border-white/10 py-7 text-[15px] text-white/70">
           <a href={site.phoneHref} tabIndex={open ? 0 : -1}>{site.phone}</a>
           <a href={site.whatsapp} target="_blank" rel="noreferrer" tabIndex={open ? 0 : -1}>WhatsApp</a>
           <a href={`mailto:${site.email}`} className="break-all" tabIndex={open ? 0 : -1}>{site.email}</a>

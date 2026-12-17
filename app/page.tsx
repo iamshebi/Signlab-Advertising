@@ -8,36 +8,39 @@ import { ph } from "@/lib/photos";
 export default function Home() {
   return (
     <main>
-      {/* Hero: light rounded card, headline lights up like a sign, Signlab shopfront photo */}
+      {/* Hero: black rounded card, blurred Signlab shopfront, red glow, headline lights up like a sign */}
       <section className="px-2.5 pt-2.5 md:px-4">
-        <div className="relative flex flex-col overflow-hidden rounded-[18px] bg-soft md:min-h-[780px] md:rounded-[24px]">
-          <div className="glow pointer-events-none absolute -inset-[10%] bg-[radial-gradient(40%_60%_at_0%_100%,rgba(237,28,36,.12),transparent_60%)]" aria-hidden="true" />
-          <Nav />
-          <div className="relative grid flex-1 gap-10 px-5 pb-5 pt-8 md:px-12 md:pb-12 md:pt-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
-            <div data-heroout className="flex flex-col justify-between will-change-transform">
+        <div className="relative flex min-h-[640px] flex-col overflow-hidden rounded-[18px] bg-ink text-white md:min-h-[800px] md:rounded-[24px]">
+          <div data-parallax="0.18" className="absolute -inset-[60px]" aria-hidden="true"><div className="settle absolute inset-0">
+            <Image src={ph("p18")} alt="" fill priority sizes="100vw" className="object-cover opacity-55 blur-[10px] saturate-[1.1]" />
+          </div></div>
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,10,10,.6),rgba(10,10,10,.15)_45%,rgba(10,10,10,.85))]" aria-hidden="true" />
+          <div className="glow pointer-events-none absolute -inset-[10%] bg-[radial-gradient(45%_60%_at_100%_100%,rgba(237,28,36,.35),transparent_60%)]" aria-hidden="true" />
+          <div className="relative flex flex-1 flex-col">
+            <Nav />
+            <div data-heroout className="wrap flex flex-1 flex-col justify-between pb-10 pt-10 will-change-transform">
               <div>
-                <Tag className="rise">Signage &amp; printing studio, RAK</Tag>
-                <h1 className="h1 mt-[26px] text-[clamp(44px,6.2vw,92px)]">
+                <Tag className="rise text-white/85">Signage &amp; printing studio, RAK</Tag>
+                <h1 className="h1 mt-[26px] text-[clamp(44px,6.8vw,100px)]">
                   <span className="sr-only">Your complete signage &amp; branding partner.</span>
                   <Lit text="Your complete" from={0.2} />
-                  <Lit text="signage &" from={0.55} />
-                  <Lit text="branding partner." from={0.85} className="text-red" />
+                  <Lit text="signage & branding" from={0.55} />
+                  <Lit text="partner." from={1.0} className="text-red" />
                 </h1>
-                <p className="rise mt-7 max-w-[44ch] text-[17px] text-ink/65 md:text-[19px]" style={{ ["--d" as string]: "1.2s" }}>We design, print and install everything your brand needs to be seen, from business cards to signage letters, LED screens, uniforms and full vehicle wraps.</p>
-                <div className="rise mt-8 flex flex-wrap gap-2.5" style={{ ["--d" as string]: "1.35s" }}>
-                  <a href={wa(QUOTE_MSG)} target="_blank" rel="noreferrer" className="btn b-red">Get a free quote <ArrowUp /></a>
-                  <Link href="/services" className="btn b-o">Explore services <ArrowUp /></Link>
+              </div>
+              <div className="mt-12 flex flex-col justify-between gap-8 md:flex-row md:items-end">
+                <div className="rise flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] text-white/75 md:gap-x-10" style={{ ["--d" as string]: "1.5s" }}>
+                  {["Design", "Print", "Fabricate", "Install"].map((x) => <span key={x}>+ {x}</span>)}
+                  <span className="flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 font-semibold text-white backdrop-blur"><span className="h-2 w-2 animate-pulse rounded-full bg-red" />Seen day &amp; night.</span>
+                </div>
+                <div className="rise" style={{ ["--d" as string]: "1.3s" }}>
+                  <p className="max-w-[34ch] text-[17px] leading-[1.45] text-white/85 md:text-[19px]">We design, print and install everything your brand needs to be seen, from business cards to signage letters, LED screens, uniforms and full vehicle wraps.</p>
+                  <div className="mt-[22px] flex flex-wrap gap-2.5">
+                    <a href={wa(QUOTE_MSG)} target="_blank" rel="noreferrer" className="btn b-red">Get a free quote <ArrowUp /></a>
+                    <Link href="/services" className="btn b-w">Explore services <ArrowUp /></Link>
+                  </div>
                 </div>
               </div>
-              <p className="rise mt-10 flex flex-wrap gap-x-4 gap-y-1 text-[14px] font-semibold text-ink/55" style={{ ["--d" as string]: "1.5s" }}>
-                {["Design", "Print", "Fabricate", "Install"].map((s, i) => <span key={s} className="flex items-center gap-4">{i > 0 && <span className="h-1 w-1 rounded-full bg-red" />}{s}</span>)}
-              </p>
-            </div>
-            <div className="relative min-h-[420px] overflow-hidden rounded-[16px] bg-ink lg:min-h-0">
-              <div data-parallax="0.12" className="absolute -inset-[40px]" aria-hidden="true"><div className="settle absolute inset-0">
-                <Image src={ph("p18")} alt="" fill priority sizes="(min-width:1024px) 45vw, 95vw" className="object-cover" />
-              </div></div>
-              <p className="rise absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[14px] font-bold" style={{ ["--d" as string]: "1.7s" }}><span className="h-2 w-2 animate-pulse rounded-full bg-red" />Seen day &amp; night.</p>
             </div>
           </div>
         </div>
