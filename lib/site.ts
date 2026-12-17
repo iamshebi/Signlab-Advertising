@@ -168,6 +168,7 @@ export const services: Service[] = [
       { name: "Schools", text: "Printed and embroidered school uniforms, sports kits and PE wear." },
       { name: "Construction & Industrial", text: "Coveralls, safety vests and work shirts with clear company branding." },
       { name: "Events & Sports Teams", text: "Event T-shirts, team jerseys and caps in any quantity." },
+      { name: "T-Shirt Printing", text: "Custom printed T-shirts for promotions, staff, events and giveaways, from a few pieces to bulk orders." },
     ],
     note: "Printing methods: screen printing, DTF printing, heat transfer and embroidery. We recommend the right method for the fabric, the quantity and how often the uniform is washed.",
     faq: [
@@ -227,7 +228,7 @@ export const makes: { name: string; label: string; slug: string; img: string }[]
   { name: "Uniforms", label: "Uniforms", slug: "uniforms", img: "p4" },
   { name: "Neon Signs", label: "Signage", slug: "signage", img: "p8" },
   { name: "Invoice & NCR Books", label: "Print", slug: "corporate-print-merchandise", img: "p16" },
-  { name: "Menus", label: "Restaurants", slug: "menus-for-outlets", img: "p13" },
+  { name: "Menus", label: "Restaurants", slug: "menus-for-outlets", img: "m3" },
   { name: "Logo & Branding", label: "Design", slug: "creative-design-branding", img: "p5" },
 ];
 
@@ -284,3 +285,6 @@ export const values = [
   { t: "Craft", d: "Clean edges, accurate colour and careful finishing on every job, big or small." },
   { t: "Reliability", d: "Clear quotes, honest timelines and a team that answers the phone." },
 ];
+
+/** Industries we serve (from the Signlab flyer). */
+export const industries = ["Retail Shops", "Restaurants & Cafes", "Offices", "Hospitals", "Schools", "Hotels", "Construction Companies", "Shopping Malls", "Real Estate", "Corporate Businesses"];

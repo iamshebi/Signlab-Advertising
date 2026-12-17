@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUp, Faq, Nav, ServiceList } from "@/components/client";
-import { Cta, Library, Lit, Makes, Steps, Strip, Tag, WhyPanel, Words } from "@/components/ui";
+import { Cta, Library, Lit, Makes, Steps, Strip, Tag, WhyPanel, Words, Industries } from "@/components/ui";
 import { generalFaq, QUOTE_MSG, wa } from "@/lib/site";
 import { ph } from "@/lib/photos";
 
@@ -93,6 +93,7 @@ export default function Home() {
       <Steps soft />
       <div className="h-6 md:h-8" />
       <WhyPanel />
+      <Industries />
       <Library />
 
       {/* Questions */}

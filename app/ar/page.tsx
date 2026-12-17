@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArCta, ArHead } from "@/components/ar";
 import { site, wa } from "@/lib/site";
-import { arFaq, arServices, arSite, arSteps, arWhy } from "@/lib/site-ar";
+import { arFaq, arIndustries, arServices, arSite, arSteps, arWhy } from "@/lib/site-ar";
 
 export const metadata: Metadata = {
   title: { absolute: "ساين لاب للإعلان | لوحات إعلانية وطباعة وهوية تجارية في رأس الخيمة، الإمارات" },
@@ -72,6 +72,14 @@ export default function ArHome() {
           </div>
           </div>
         </div>
+      </section>
+
+      <section className="wrap pt-16 md:pt-24">
+        <p className="tag">القطاعات التي نخدمها</p>
+        <h2 className="mt-4 text-[clamp(32px,3.6vw,52px)] font-bold leading-[1.3]">لوحات ومطبوعات لكل أنواع الأعمال.</h2>
+        <ul className="mt-8 flex flex-wrap gap-2.5">
+          {arIndustries.map((x) => <li key={x} className="rounded-full border border-line px-4 py-2.5 text-[15px] font-medium transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-white">{x}</li>)}
+        </ul>
       </section>
 
       <section id="faq" className="wrap scroll-mt-24 py-16 md:py-24">

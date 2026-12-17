@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUp, MakesGrid, Nav, QuoteForm } from "./client";
 import { LogoBase, MarkBase } from "./ui-logo";
-import { areas, makes, QUOTE_MSG, services, site, steps, strip, wa, why } from "@/lib/site";
+import { areas, industries, makes, QUOTE_MSG, services, site, steps, strip, wa, why } from "@/lib/site";
 import { library, ph, serviceImg, workItems } from "@/lib/photos";
 import { breadcrumbLd } from "@/lib/seo";
 
@@ -129,6 +129,23 @@ export function Steps({ soft = false }: { soft?: boolean }) {
 }
 
 /** Black panel: Why Signlab. */
+/** Industries we serve. */
+export function Industries() {
+  return (
+    <section className="wrap py-20 md:py-28">
+      <div className="grid gap-10 md:grid-cols-[1fr_1.4fr] md:items-end">
+        <div>
+          <Tag className="rv">Industries we serve</Tag>
+          <h2 className="h2 rv mt-5 max-w-[14ch]">Signage and print <span className="g">for every kind of business.</span></h2>
+        </div>
+        <ul className="rv flex flex-wrap gap-2.5">
+          {industries.map((x) => <li key={x} className="rounded-full border border-line px-4 py-2.5 text-[15px] font-medium transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-white">{x}</li>)}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 export function WhyPanel() {
   const pics = ["p18", "p16", "p14", "p15"];
   return (

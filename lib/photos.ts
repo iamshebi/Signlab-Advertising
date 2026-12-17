@@ -11,7 +11,7 @@ export const serviceImg: Record<string, string> = {
   "corporate-print-merchandise": "p22",
   packaging: "p17",
   uniforms: "p4",
-  "menus-for-outlets": "p13",
+  "menus-for-outlets": "m3",
   "creative-design-branding": "p6",
 };
 
@@ -21,10 +21,10 @@ export const serviceGallery: Record<string, string[]> = {
   "large-format-printing": ["p14", "p15", "p17"],
   "vehicle-office-branding": ["p18", "p14", "p5"],
   "exhibition-displays": ["p6", "p16", "p8"],
-  "corporate-print-merchandise": ["p16", "p0", "p19"],
+  "corporate-print-merchandise": ["f1", "b1", "p16"],
   packaging: ["p19", "p3", "p0"],
   uniforms: ["p5", "p19", "p8"],
-  "menus-for-outlets": ["p12", "p11", "p13"],
+  "menus-for-outlets": ["m1", "m2", "m4"],
   "creative-design-branding": ["p1", "p2", "p12"],
 };
 
@@ -42,6 +42,11 @@ export const workItems: WorkItem[] = [
   { p: "p3", title: "Branded cups", cat: "Packaging" },
   { p: "p19", title: "Branded coffee cup", cat: "Merchandise" },
   { p: "p4", title: "Branded hoodie", cat: "Uniforms" },
+  { p: "m3", title: "Al Ghancha menu, Ras Al Khaimah", cat: "Menus" },
+  { p: "m2", title: "Tri-fold restaurant menus", cat: "Menus" },
+  { p: "m4", title: "Bilingual menu design", cat: "Menus" },
+  { p: "f1", title: "Company flyers", cat: "Print" },
+  { p: "b1", title: "Lanyards, ID cards and brochures", cat: "Print" },
   { p: "p13", title: "Restaurant menu", cat: "Menus" },
   { p: "p12", title: "Kids menu design", cat: "Menus" },
   { p: "p11", title: "Arabic menu design", cat: "Menus" },
@@ -53,4 +58,4 @@ const ALL_CATS = ["Signage", "Branding", "Print", "Exhibition", "Packaging", "Me
 export const workCats = ["All", ...ALL_CATS.filter((c) => workItems.some((w) => w.cat === c))];
 
 /** Home "Our library" row. */
-export const library = ["p18", "p15", "p17", "p4", "p13", "p14", "p16", "p19"];
+export const library = ["p18", "p15", "m3", "p17", "p4", "f1", "p14", "p16"];

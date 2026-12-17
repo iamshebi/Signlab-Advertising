@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { meta } from "@/lib/seo";
 import { ArrowUp } from "@/components/client";
-import { Cta, PageHead, Pic, Tag } from "@/components/ui";
+import { Cta, PageHead, Pic, Tag, Industries } from "@/components/ui";
 import { MarkBase } from "@/components/ui-logo";
 import { site, values, wa } from "@/lib/site";
 
@@ -73,6 +73,7 @@ export default function About() {
           </div>
         </a>
       </section>
+      <Industries />
       <Cta />
     </main>
   );
