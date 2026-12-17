@@ -6,28 +6,25 @@ import { Intro, Motion } from "@/components/client";
 import { Fab, Footer } from "@/components/ui";
 
 import { SITE_URL as URL_ } from "@/lib/url";
+import { businessLd } from "@/lib/seo";
+
+// Google Search Console HTML-tag code (only the content="..." value). Leave empty when verifying by DNS.
+const GOOGLE_VERIFY = "";
 
 export const metadata: Metadata = {
   metadataBase: new URL(URL_),
-  title: { default: "Signlab Advertising | Signage, Printing & Branding in RAK, UAE", template: "%s | Signlab Advertising" },
+  title: { default: "Signlab Advertising | Signage, Printing & Branding Company in Ras Al Khaimah, UAE", template: "%s | Signlab Advertising" },
   description: "Signlab Advertising designs, prints and installs signage letters, LED screens, shop signs, vehicle wraps, exhibition stands, uniforms, menus and print. Based in Al Dhait, RAK, serving the whole UAE.",
-  openGraph: { type: "website", siteName: "Signlab Advertising", url: URL_, title: "Signlab Advertising | Your complete signage & branding partner", description: "Signage, printing and branding from RAK, across the UAE. Design, print and install, all under one roof." },
+  openGraph: { type: "website", siteName: "Signlab Advertising", url: "/", locale: "en_AE", title: "Signlab Advertising | Your complete signage & branding partner", description: "Signage, printing and branding from RAK, across the UAE. Design, print and install, all under one roof." },
+  twitter: { card: "summary_large_image" },
+  ...(GOOGLE_VERIFY ? { verification: { google: GOOGLE_VERIFY } } : {}),
+  keywords: ["signage company Ras Al Khaimah", "sign boards RAK", "printing press RAK", "LED screens UAE", "vehicle branding RAK", "exhibition stands UAE", "uniform printing RAK", "menu printing", "Signlab Advertising"],
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
 };
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
-const ld = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: "Signlab Advertising",
-  telephone: "+971553363202",
-  email: "info@signlabadvertising.ae",
-  url: URL_,
-  areaServed: "AE",
-  address: { "@type": "PostalAddress", addressLocality: "Al Dhait", addressRegion: "Ras Al Khaimah", addressCountry: "AE" },
-  sameAs: ["https://www.instagram.com/signlab.ae", "https://maps.app.goo.gl/1tJJwbiU12ri4ohn8"],
-};
+
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -42,7 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <Footer />
         <Fab />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessLd) }} />
         <Analytics />
       </body>
     </html>

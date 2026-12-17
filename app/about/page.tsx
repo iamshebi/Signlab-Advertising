@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
+import { meta } from "@/lib/seo";
 import { ArrowUp } from "@/components/client";
 import { Cta, PageHead, Pic, Tag } from "@/components/ui";
 import { MarkBase } from "@/components/ui-logo";
 import { site, values, wa } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "Signlab Advertising is a full-service signage, printing and branding company based in Al Dhait, RAK, serving Ras Al Khaimah and the whole UAE.",
-  alternates: { canonical: "/about" },
-};
+export const metadata: Metadata = meta("About", "Signlab Advertising is a full-service signage, printing and branding company based in Al Dhait, RAK, serving Ras Al Khaimah and the whole UAE.", "/about");
 
 const glance: [string, string][] = [
   ["Company", "Signlab Advertising"],

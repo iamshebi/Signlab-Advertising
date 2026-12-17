@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { BUSINESS_ID, meta } from "@/lib/seo";
+import { SITE_URL } from "@/lib/url";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUp } from "@/components/client";
@@ -14,7 +16,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const s = services.find((x) => x.slug === slug);
-  return s ? { title: `${s.title} in Ras Al Khaimah & UAE`, description: s.intro, alternates: { canonical: `/services/${s.slug}` } } : {};
+  return s ? meta(`${s.title} in Ras Al Khaimah & UAE`, s.intro, `/services/${s.slug}`) : {};
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -24,7 +26,10 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const s = services[idx];
   const next = services[(idx + 1) % services.length];
   const num = String(idx + 1).padStart(2, "0");
-  const ld = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: s.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
+  const ld = [
+    { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: s.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+    { "@context": "https://schema.org", "@type": "Service", name: s.title, description: s.intro, url: `${SITE_URL}/services/${s.slug}`, serviceType: s.title, provider: { "@id": BUSINESS_ID }, areaServed: { "@type": "Country", name: "United Arab Emirates" }, hasOfferCatalog: { "@type": "OfferCatalog", name: s.title, itemListElement: s.items.map((it) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: it.name, description: it.text } })) } },
+  ];
   return (
     <main>
       <PageHead label={`Service ${num}`} title={s.title} intro={s.intro} crumb={[{ href: "/services", name: "Services" }, { href: `/services/${s.slug}`, name: s.title }]}>

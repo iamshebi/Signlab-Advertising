@@ -4,5 +4,5 @@ import { SITE_URL } from "@/lib/url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = ["", "/services", ...services.map((s) => `/services/${s.slug}`), "/work", "/about", ...areas.map((a) => `/areas/${a.slug}`), "/faq", "/contact"];
-  return paths.map((p) => ({ url: SITE_URL + p, changeFrequency: "monthly", priority: p === "" ? 1 : 0.7 }));
+  return paths.map((p) => ({ url: SITE_URL + p, lastModified: new Date(), changeFrequency: "monthly", priority: p === "" ? 1 : p.startsWith("/services") ? 0.9 : 0.7 }));
 }

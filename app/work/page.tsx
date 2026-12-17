@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
+import { meta } from "@/lib/seo";
 import { ArrowUp, WorkGrid } from "@/components/client";
 import { Cta, PageHead } from "@/components/ui";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Work",
-  description: "Signage, print and branding by Signlab Advertising, from shopfronts and vehicles to exhibitions, packaging, uniforms and menus.",
-  alternates: { canonical: "/work" },
-};
+export const metadata: Metadata = meta("Work", "Signage, print and branding by Signlab Advertising, from shopfronts and vehicles to exhibitions, packaging, uniforms and menus.", "/work");
 
 export default function Work() {
   return (

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { meta } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUp } from "@/components/client";
@@ -11,7 +12,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const a = areas.find((x) => x.slug === slug);
-  return a ? { title: a.title, description: a.intro, alternates: { canonical: `/areas/${a.slug}` } } : {};
+  return a ? meta(a.title, a.intro, `/areas/${a.slug}`) : {};
 }
 
 export default async function AreaPage({ params }: { params: Promise<{ slug: string }> }) {

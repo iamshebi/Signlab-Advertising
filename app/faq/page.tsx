@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
+import { meta } from "@/lib/seo";
 import { ArrowUp, Faq } from "@/components/client";
 import { Cta, PageHead, Pic } from "@/components/ui";
 import { generalFaq, wa } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "FAQ",
-  description: "Answers about Signlab Advertising: services, location, areas served, quotes, design, installation, timings and file formats.",
-  alternates: { canonical: "/faq" },
-};
+export const metadata: Metadata = meta("FAQ", "Answers about Signlab Advertising: services, location, areas served, quotes, design, installation, timings and file formats.", "/faq");
 
 export default function FaqPage() {
   const ld = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: generalFaq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };

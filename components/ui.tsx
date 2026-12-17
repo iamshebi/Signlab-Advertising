@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ArrowUp, Nav } from "./client";
 import { LogoBase, MarkBase } from "./ui-logo";
 import { areas, makes, QUOTE_MSG, services, site, steps, strip, wa, why } from "@/lib/site";
-import { library, ph, serviceImg } from "@/lib/photos";
+import { library, ph, serviceImg, workItems } from "@/lib/photos";
+import { breadcrumbLd } from "@/lib/seo";
 
 export const Tag = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => <p className={`tag ${className}`}>{children}</p>;
 
@@ -67,6 +68,7 @@ export function PageHead({ label, title, intro, crumb, children }: { label: stri
           </div>
         </div>
       </div>
+      {crumb.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd(crumb)) }} />}
     </section>
   );
 }
@@ -180,7 +182,7 @@ export function Library() {
       <div data-drift="200" className="rv flex gap-3.5 will-change-transform md:ml-[4vw]">
         {library.map((p) => (
           <div key={p} className="relative h-[320px] w-[256px] shrink-0 overflow-hidden rounded-[16px] bg-soft md:h-[460px] md:w-[368px]">
-            <Image src={ph(p)} alt="Signlab work" fill sizes="368px" className="object-cover" />
+            <Image src={ph(p)} alt={`${workItems.find((w) => w.p === p)?.title ?? "Recent work"} by Signlab Advertising`} fill sizes="368px" className="object-cover" />
           </div>
         ))}
       </div>

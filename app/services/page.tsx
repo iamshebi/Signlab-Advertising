@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
+import { meta } from "@/lib/seo";
 import { ArrowUp } from "@/components/client";
 import { Cta, PageHead, ServiceCard, Steps } from "@/components/ui";
 import { services, wa } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Services",
-  description: "Signage, large format printing, vehicle and office branding, exhibitions, corporate print and merchandise, packaging, uniforms, menus and creative design, from Signlab in Ras Al Khaimah.",
-  alternates: { canonical: "/services" },
-};
+export const metadata: Metadata = meta("Services", "Signage, large format printing, vehicle and office branding, exhibitions, corporate print and merchandise, packaging, uniforms, menus and creative design, from Signlab in Ras Al Khaimah.", "/services");
 
 export default function Services() {
   return (
