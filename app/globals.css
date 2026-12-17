@@ -52,8 +52,8 @@ body { background: #fff; color: var(--color-ink); font-family: var(--font-sans);
 /* ---------------- Motion (calm, premium) ---------------- */
 
 /* Headline letters switch on like a lit sign */
-.lit { display: inline-block; opacity: 0.12; animation: lighton 1.4s steps(1, end) forwards; animation-delay: var(--d, 0s); }
-@keyframes lighton { 0% { opacity: 0.12; } 12% { opacity: 1; } 18% { opacity: 0.3; } 30% { opacity: 1; } 36% { opacity: 0.55; } 48%, 100% { opacity: 1; } }
+.lit { display: inline-block; opacity: 0.12; animation: lighton 2.8s ease-in-out forwards; animation-delay: var(--d, 0s); }
+@keyframes lighton { 0% { opacity: 0.12; } 22% { opacity: 0.95; } 34% { opacity: 0.45; } 52% { opacity: 1; } 62% { opacity: 0.8; } 78%, 100% { opacity: 1; } }
 
 /* Hero photo settles in */
 .settle { animation: settle 2.6s var(--ease-out) both; }

@@ -26,7 +26,7 @@ export function Lit({ text, from = 0, className = "" }: { text: string; from?: n
         <span key={wi}>
           {wi > 0 && " "}
           <span className="whitespace-nowrap">
-            {[...w].map((c) => { const i = n++; return <span key={i} className="lit" style={{ ["--d" as string]: `${(from + i * 0.04 + ((i * 7) % 5) * 0.03).toFixed(2)}s` }}>{c}</span>; })}
+            {[...w].map((c) => { const i = n++; return <span key={i} className="lit" style={{ ["--d" as string]: `${(from + i * 0.065 + ((i * 7) % 5) * 0.05).toFixed(2)}s` }}>{c}</span>; })}
           </span>
         </span>
       ))}
