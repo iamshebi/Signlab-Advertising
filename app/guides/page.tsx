@@ -4,7 +4,7 @@ import { meta } from "@/lib/seo";
 import { Cta, PageHead } from "@/components/ui";
 import { guides } from "@/lib/guides";
 
-export const metadata: Metadata = meta("Signage & Branding Guides", "Practical guides from Signlab Advertising on choosing shop signs, flex vs ACP vs LED signage, and vehicle branding in the UAE.", "/guides");
+export const metadata: Metadata = meta("Signage & Branding Guides", "Practical guides from Signlab Advertising on choosing shop signs, flex vs ACP vs LED signage, and vehicle branding in the UAE.", "/guides", "/ar/guides");
 
 export default function GuidesPage() {
   return (

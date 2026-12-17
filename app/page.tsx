@@ -16,6 +16,7 @@ export default function Home() {
           </div></div>
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,10,10,.6),rgba(10,10,10,.15)_45%,rgba(10,10,10,.85))]" aria-hidden="true" />
           <div className="glow pointer-events-none absolute -inset-[10%] bg-[radial-gradient(45%_60%_at_100%_100%,rgba(237,28,36,.35),transparent_60%)]" aria-hidden="true" />
+          <div className="sheen" aria-hidden="true" />
           <div className="relative flex flex-1 flex-col">
             <Nav />
             <div data-heroout className="wrap flex flex-1 flex-col justify-between pb-10 pt-10 will-change-transform">

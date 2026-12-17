@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BUSINESS_ID, meta } from "@/lib/seo";
+import { guides } from "@/lib/guides";
 import { SITE_URL } from "@/lib/url";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -61,6 +62,17 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section className="wrap grid gap-4 pb-20 md:grid-cols-3 md:pb-28">
         {serviceGallery[s.slug].map((p, i) => <Pic key={p} p={p} alt={`${s.title} by Signlab`} sizes="(min-width:768px) 30vw, 92vw" className="h-[340px] md:h-[400px]" delay={i * 0.1} />)}
       </section>
+
+      {guides.some((g) => g.service === s.slug) && (
+        <section className="wrap pb-20 md:pb-28">
+          <Tag className="rv">Helpful guides</Tag>
+          <ul className="mt-6 grid gap-4 md:grid-cols-2">
+            {guides.filter((g) => g.service === s.slug).map((g) => (
+              <li key={g.slug}><Link href={`/guides/${g.slug}`} className="rv group block rounded-[18px] border border-line p-6 hover:border-ink"><span className="block text-[20px] font-semibold group-hover:text-red">{g.title}</span><span className="mt-2 block text-[15px] text-ink/55">{g.description}</span></Link></li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="bg-soft py-20 md:py-28">
         <div className="wrap grid gap-12 md:grid-cols-[1fr_1.6fr] md:gap-16">

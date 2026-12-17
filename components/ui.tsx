@@ -53,6 +53,7 @@ export function PageHead({ label, title, intro, crumb, children }: { label: stri
     <section className="px-2.5 pt-2.5 md:px-4">
       <div className="relative overflow-hidden rounded-[18px] bg-ink text-white md:rounded-[24px]">
         <div data-parallax="-0.25" className="pointer-events-none absolute -inset-[20%]" aria-hidden="true"><div className="glow absolute inset-0 bg-[radial-gradient(50%_75%_at_92%_15%,rgba(237,28,36,.45),transparent_60%)]" /></div>
+        <div className="sheen" aria-hidden="true" />
         <MarkBase className="pointer-events-none absolute -right-16 bottom-[-60px] h-[300px] w-auto opacity-[.07] md:h-[460px]" />
         <div className="relative">
           <Nav />
@@ -144,6 +145,7 @@ export function WhyPanel() {
     <section className="p-2.5 md:p-4">
       <div className="relative overflow-hidden rounded-[18px] bg-ink px-5 py-20 text-white md:rounded-[24px] md:px-12 md:py-28">
         <div className="glow pointer-events-none absolute -inset-[10%] bg-[radial-gradient(60%_60%_at_8%_8%,rgba(237,28,36,.45),transparent_60%),radial-gradient(50%_55%_at_95%_95%,rgba(237,28,36,.28),transparent_60%)]" aria-hidden="true" />
+        <div className="sheen" aria-hidden="true" />
         <div className="relative text-center">
           <p className="rv inline-flex items-center gap-2 rounded-[4px] bg-white px-2.5 py-[5px] text-[11.5px] font-semibold text-ink"><span className="h-[5px] w-[5px] rounded-full bg-red" />Why Signlab</p>
           <h2 className="h2 rv mx-auto mt-6 max-w-[18ch]">Quality you can see. <span className="g">Made to last.</span></h2>
@@ -196,6 +198,7 @@ export function Cta() {
     <section className="p-2.5 md:p-4">
       <div className="relative overflow-hidden rounded-[18px] bg-ink px-5 py-16 text-white md:rounded-[24px] md:px-12 md:py-24">
         <div className="glow pointer-events-none absolute -inset-[10%] bg-[radial-gradient(70%_120%_at_0%_100%,rgba(237,28,36,.55),transparent_60%),radial-gradient(50%_80%_at_100%_0%,rgba(237,28,36,.25),transparent_60%)]" aria-hidden="true" />
+        <div className="sheen" aria-hidden="true" />
         <div className="relative grid items-end gap-12 lg:grid-cols-[1.3fr_1fr]">
           <div>
             <Tag className="rv text-white/85">Start a project</Tag>

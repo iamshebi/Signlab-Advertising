@@ -57,7 +57,10 @@ export default function ArHome() {
       </section>
 
       <section className="p-2.5 md:p-4">
-        <div className="rounded-[18px] bg-ink px-5 py-16 text-white md:rounded-[24px] md:px-12 md:py-20">
+        <div className="relative overflow-hidden rounded-[18px] bg-ink px-5 py-16 text-white md:rounded-[24px] md:px-12 md:py-20">
+          <div className="glow pointer-events-none absolute -inset-[10%] bg-[radial-gradient(55%_70%_at_95%_10%,rgba(237,28,36,.4),transparent_60%)]" aria-hidden="true" />
+          <div className="sheen" aria-hidden="true" />
+          <div className="relative">
           <p className="tag text-white/85">لماذا ساين لاب</p>
           <div className="mt-8 grid gap-8 md:grid-cols-4">
             {arWhy.map((w) => (
@@ -66,6 +69,7 @@ export default function ArHome() {
                 <p className="mt-2 text-[15px] leading-[1.8] text-white/65">{w.d}</p>
               </div>
             ))}
+          </div>
           </div>
         </div>
       </section>

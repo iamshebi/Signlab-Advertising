@@ -8,6 +8,7 @@ import { SITE_URL } from "@/lib/url";
 const links = [
   { href: "/ar", label: "الرئيسية" },
   { href: "/ar#services", label: "الخدمات" },
+  { href: "/ar/guides", label: "الأدلة" },
   { href: "/ar#faq", label: "الأسئلة الشائعة" },
   { href: "/ar/contact", label: "تواصل معنا" },
 ];
@@ -20,6 +21,7 @@ export function ArHead({ label, title, intro, crumb, en, children }: { label: st
     <section className="px-2.5 pt-2.5 md:px-4">
       <div className="relative overflow-hidden rounded-[18px] bg-ink text-white md:rounded-[24px]">
         <div className="glow pointer-events-none absolute -inset-[20%] bg-[radial-gradient(50%_75%_at_8%_15%,rgba(237,28,36,.45),transparent_60%)]" aria-hidden="true" />
+        <div className="sheen" aria-hidden="true" />
         <MarkBase className="pointer-events-none absolute -left-16 bottom-[-60px] h-[300px] w-auto opacity-[.07] md:h-[460px]" />
         <div className="relative">
           <div className="wrap flex h-[84px] items-center justify-between gap-6">
@@ -59,6 +61,7 @@ export function ArCta() {
     <section className="p-2.5 md:p-4">
       <div className="relative overflow-hidden rounded-[18px] bg-ink px-5 py-16 text-white md:rounded-[24px] md:px-12 md:py-24">
         <div className="glow pointer-events-none absolute -inset-[10%] bg-[radial-gradient(70%_120%_at_100%_100%,rgba(237,28,36,.55),transparent_60%)]" aria-hidden="true" />
+        <div className="sheen" aria-hidden="true" />
         <div className="relative grid items-end gap-12 lg:grid-cols-[1.3fr_1fr]">
           <div>
             <Tag className="text-white/85">ابدأ مشروعك</Tag>

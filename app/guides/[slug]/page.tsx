@@ -14,7 +14,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const g = guides.find((x) => x.slug === slug);
-  return g ? meta(g.title, g.description, `/guides/${g.slug}`) : {};
+  return g ? meta(g.title, g.description, `/guides/${g.slug}`, `/ar/guides/${g.slug}`) : {};
 }
 
 export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -22,7 +22,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const g = guides.find((x) => x.slug === slug);
   if (!g) notFound();
   const svc = services.find((s) => s.slug === g.service);
-  const others = guides.filter((x) => x.slug !== g.slug);
+  const others = guides.filter((x) => x.slug !== g.slug).slice(0, 4);
   const ld = [
     { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, url: `${SITE_URL}/guides/${g.slug}`, mainEntityOfPage: `${SITE_URL}/guides/${g.slug}`, author: { "@id": BUSINESS_ID }, publisher: { "@id": BUSINESS_ID }, inLanguage: "en" },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: g.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
@@ -32,6 +32,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       <PageHead label="Guide" title={g.title} intro={g.description} crumb={[{ href: "/guides", name: "Guides" }, { href: `/guides/${g.slug}`, name: g.short }]} />
       <article className="wrap grid gap-12 py-16 md:grid-cols-[2fr_1fr] md:gap-16 md:py-24">
         <div className="max-w-[720px]">
+          <Link href={`/ar/guides/${g.slug}`} hrefLang="ar" lang="ar" className="mb-8 inline-block text-[15px] font-semibold text-red">اقرأ هذا الدليل بالعربية ←</Link>
           {g.sections.map((s) => (
             <section key={s.h} className="mb-10">
               <h2 className="text-[24px] font-semibold leading-tight md:text-[28px]">{s.h}</h2>
