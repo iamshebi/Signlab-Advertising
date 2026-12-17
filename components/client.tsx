@@ -311,18 +311,44 @@ export function Faq({ items = generalFaq }: { items?: typeof generalFaq }) {
 }
 
 /** Quote form: builds a WhatsApp message (nothing is stored or sent to a server). */
-export function QuoteForm() {
+const QF = {
+  en: {
+    title: "Request a quote",
+    intro: "Share a few details. Your request reaches our team by email and opens in WhatsApp, ready to send.",
+    name: "Your name", phone: "Phone number", need: "What do you need?", other: "Something else",
+    details: "Tell us about the project: sizes, quantity, location, deadline",
+    send: "Send on WhatsApp", or: "or email",
+    thanks: "Thank you. We have received your request by email, and WhatsApp opened with it too. Just press send there.",
+    hello: QUOTE_MSG, lName: "Name", lPhone: "Phone", lService: "Service", lProject: "Project",
+  },
+  ar: {
+    title: "اطلب عرض سعر",
+    intro: "شاركنا بعض التفاصيل. يصل طلبك إلى فريقنا عبر البريد الإلكتروني، ويُفتح في واتساب جاهزاً للإرسال.",
+    name: "الاسم", phone: "رقم الهاتف", need: "ما الذي تحتاجه؟", other: "شيء آخر",
+    details: "أخبرنا عن المشروع: المقاسات والكمية والموقع والموعد",
+    send: "أرسل عبر واتساب", or: "أو راسلنا على",
+    thanks: "شكراً لك. وصلنا طلبك عبر البريد الإلكتروني، وفُتح واتساب بالطلب أيضاً. فقط اضغط إرسال هناك.",
+    hello: "مرحباً ساين لاب، أرغب في الحصول على عرض سعر.", lName: "الاسم", lPhone: "الهاتف", lService: "الخدمة", lProject: "المشروع",
+  },
+};
+
+/** Quote form: opens WhatsApp with the request and emails a copy to info@ (FormSubmit). Used on Contact and in the closing section of every page. */
+export function QuoteForm({ dark = false, lang = "en", idp = "q", options }: { dark?: boolean; lang?: "en" | "ar"; idp?: string; options?: string[] }) {
   const [sent, setSent] = useState(false);
-  const f = "h-[54px] w-full rounded-[12px] border border-line bg-white px-[18px] text-[15px] outline-none transition-colors focus:border-red";
+  const t = QF[lang];
+  const opts = options ?? services.map((s) => s.title);
+  const f = dark
+    ? "h-[54px] w-full rounded-[12px] border border-white/15 bg-white/[.06] px-[18px] text-[15px] text-white placeholder:text-white/40 outline-none transition-colors focus:border-red [&>option]:text-ink"
+    : "h-[54px] w-full rounded-[12px] border border-line bg-white px-[18px] text-[15px] outline-none transition-colors focus:border-red";
   return (
     <form
-      className="rounded-[16px] border border-line bg-soft p-6 md:p-9"
+      className={dark ? "rounded-[16px] border border-white/12 bg-white/[.04] p-6 backdrop-blur-sm md:p-8" : "rounded-[16px] border border-line bg-soft p-6 md:p-9"}
       onSubmit={(e) => {
         e.preventDefault();
         const form = e.currentTarget;
         const d = new FormData(form);
         if (d.get("_honey")) return; // spam bots fill the hidden field
-        const msg = [QUOTE_MSG, `Name: ${d.get("name")}`, `Phone: ${d.get("phone")}`, `Service: ${d.get("service")}`, d.get("details") ? `Project: ${d.get("details")}` : ""].filter(Boolean).join("\n");
+        const msg = [t.hello, `${t.lName}: ${d.get("name")}`, `${t.lPhone}: ${d.get("phone")}`, `${t.lService}: ${d.get("service")}`, d.get("details") ? `${t.lProject}: ${d.get("details")}` : ""].filter(Boolean).join("\n");
         // WhatsApp first (browsers only allow a new tab straight from the click), then the email copy.
         window.open(wa(msg), "_blank", "noopener");
         fetch(`https://formsubmit.co/ajax/${site.email}`, {
@@ -337,6 +363,7 @@ export function QuoteForm() {
             Phone: d.get("phone"),
             Service: d.get("service"),
             Project: d.get("details") || "-",
+            Language: lang === "ar" ? "Arabic" : "English",
             Page: window.location.href,
           }),
         }).catch(() => {});
@@ -344,21 +371,21 @@ export function QuoteForm() {
         form.reset();
       }}
     >
-      <h2 className="text-[28px] font-bold tracking-[-0.02em]">Request a quote</h2>
-      <p className="mt-1 text-ink/55">Share a few details. Your request reaches our team by email and opens in WhatsApp, ready to send.</p>
+      <h2 className={`font-bold tracking-[-0.02em] ${dark ? "text-[24px] md:text-[26px]" : "text-[28px]"}`}>{t.title}</h2>
+      <p className={`mt-1 ${dark ? "text-[14.5px] text-white/55" : "text-ink/55"}`}>{t.intro}</p>
       <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
-        <label className="sr-only" htmlFor="q1">Your name</label><input id="q1" name="name" required placeholder="Your name" autoComplete="name" className={f} />
-        <label className="sr-only" htmlFor="q2">Phone number</label><input id="q2" name="phone" required type="tel" placeholder="Phone number" autoComplete="tel" className={f} />
-        <label className="sr-only" htmlFor="q3">What do you need?</label>
-        <select id="q3" name="service" className={`${f} sm:col-span-2`} defaultValue="">
-          <option value="" disabled>What do you need?</option>
-          {services.map((s) => <option key={s.slug}>{s.title}</option>)}<option>Something else</option>
+        <label className="sr-only" htmlFor={`${idp}1`}>{t.name}</label><input id={`${idp}1`} name="name" required placeholder={t.name} autoComplete="name" className={f} />
+        <label className="sr-only" htmlFor={`${idp}2`}>{t.phone}</label><input id={`${idp}2`} name="phone" required type="tel" placeholder={t.phone} autoComplete="tel" className={f} />
+        <label className="sr-only" htmlFor={`${idp}3`}>{t.need}</label>
+        <select id={`${idp}3`} name="service" required className={`${f} sm:col-span-2`} defaultValue="">
+          <option value="" disabled>{t.need}</option>
+          {opts.map((o) => <option key={o}>{o}</option>)}<option>{t.other}</option>
         </select>
-        <label className="sr-only" htmlFor="q4">Tell us about the project</label><textarea id="q4" name="details" rows={4} placeholder="Tell us about the project: sizes, quantity, location, deadline" className={`${f} h-auto py-4 sm:col-span-2`} />
+        <label className="sr-only" htmlFor={`${idp}4`}>{t.details}</label><textarea id={`${idp}4`} name="details" rows={3} placeholder={t.details} className={`${f} h-auto py-4 sm:col-span-2`} />
       </div>
-      <button type="submit" className="btn b-red mt-5">Send on WhatsApp <ArrowUp /></button>
-      <p className="mt-3 text-[13.5px] text-ink/55" aria-live="polite">{sent ? "Thank you. We have received your request by email, and WhatsApp opened with it too. Just press send there." : <>or email <a href={`mailto:${site.email}`} className="font-semibold text-ink underline decoration-red underline-offset-4">{site.email}</a></>}</p>
+      <button type="submit" className="btn b-red mt-5">{t.send} <ArrowUp /></button>
+      <p className={`mt-3 text-[13.5px] ${dark ? "text-white/55" : "text-ink/55"}`} aria-live="polite">{sent ? t.thanks : <>{t.or} <a href={`mailto:${site.email}`} dir="ltr" className={`font-semibold underline decoration-red underline-offset-4 ${dark ? "text-white" : "text-ink"}`}>{site.email}</a></>}</p>
     </form>
   );
 }

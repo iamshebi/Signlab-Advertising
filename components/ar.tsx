@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { LogoBase, MarkBase } from "./ui-logo";
 import { Tag } from "./ui";
+import { QuoteForm } from "./client";
 import { site, wa } from "@/lib/site";
-import { arSite } from "@/lib/site-ar";
+import { arServices, arSite } from "@/lib/site-ar";
 import { SITE_URL } from "@/lib/url";
 
 const links = [
@@ -62,7 +63,7 @@ export function ArCta() {
       <div className="relative overflow-hidden rounded-[18px] bg-ink px-5 py-16 text-white md:rounded-[24px] md:px-12 md:py-24">
         <div className="glow pointer-events-none absolute -inset-[10%] bg-[radial-gradient(70%_120%_at_100%_100%,rgba(237,28,36,.55),transparent_60%)]" aria-hidden="true" />
         <div className="sheen" aria-hidden="true" />
-        <div className="relative grid items-end gap-12 lg:grid-cols-[1.3fr_1fr]">
+        <div className="relative grid items-start gap-12 lg:grid-cols-[1.1fr_1fr]">
           <div>
             <Tag className="text-white/85">ابدأ مشروعك</Tag>
             <h2 className="mt-[22px] max-w-[16ch] text-[clamp(36px,4.6vw,64px)] font-bold leading-[1.25]">لنجعل علامتك التجارية لا تُنسى.</h2>
@@ -70,8 +71,7 @@ export function ArCta() {
               <a href={wa(arSite.quoteMsg)} target="_blank" rel="noreferrer" className="btn b-red">تواصل عبر واتساب</a>
               <a href={site.phoneHref} className="btn b-w">اتصل <span dir="ltr">{site.phone}</span></a>
             </div>
-          </div>
-          <dl className="grid grid-cols-1 gap-[22px] sm:grid-cols-2">
+          <dl className="mt-12 grid grid-cols-1 gap-[22px] sm:grid-cols-2">
             {rows.map(([k, v, h]) => (
               <div key={k} className="border-t border-white/20 pt-3.5">
                 <dt className="text-[13px] text-white/50">{k}</dt>
@@ -79,6 +79,8 @@ export function ArCta() {
               </div>
             ))}
           </dl>
+          </div>
+          <QuoteForm dark lang="ar" idp="arcta" options={arServices.map((x) => x.title)} />
         </div>
       </div>
     </section>

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUp, MakesGrid, Nav } from "./client";
+import { ArrowUp, MakesGrid, Nav, QuoteForm } from "./client";
 import { LogoBase, MarkBase } from "./ui-logo";
 import { areas, makes, QUOTE_MSG, services, site, steps, strip, wa, why } from "@/lib/site";
 import { library, ph, serviceImg, workItems } from "@/lib/photos";
@@ -189,7 +189,7 @@ export function Cta() {
       <div className="relative overflow-hidden rounded-[18px] bg-ink px-5 py-16 text-white md:rounded-[24px] md:px-12 md:py-24">
         <div className="glow pointer-events-none absolute -inset-[10%] bg-[radial-gradient(70%_120%_at_0%_100%,rgba(237,28,36,.55),transparent_60%),radial-gradient(50%_80%_at_100%_0%,rgba(237,28,36,.25),transparent_60%)]" aria-hidden="true" />
         <div className="sheen" aria-hidden="true" />
-        <div className="relative grid items-end gap-12 lg:grid-cols-[1.3fr_1fr]">
+        <div className="relative grid items-start gap-12 lg:grid-cols-[1.1fr_1fr]">
           <div>
             <Tag className="rv text-white/85">Start a project</Tag>
             <h2 className="h1 rv mt-[22px] max-w-[15ch] text-[clamp(44px,5.4vw,78px)]">Let&apos;s make your brand impossible to miss.</h2>
@@ -197,8 +197,7 @@ export function Cta() {
               <a href={wa(QUOTE_MSG)} target="_blank" rel="noreferrer" className="btn b-red">Chat on WhatsApp <ArrowUp /></a>
               <a href={site.phoneHref} className="btn b-w">Call {site.phone}</a>
             </div>
-          </div>
-          <dl className="grid grid-cols-1 gap-[22px] sm:grid-cols-2">
+            <dl className="mt-12 grid grid-cols-1 gap-[22px] sm:grid-cols-2">
             {[["Email", site.email, `mailto:${site.email}`], ["Instagram", site.instagramHandle, site.instagram], ["Visit", site.address, site.maps], ["Phone & WhatsApp", site.phone, site.phoneHref]].map(([k, v, h], i) => (
               <div key={k} className="rv border-t border-white/20 pt-3.5" style={{ ["--rd" as string]: `${i * 0.06}s` }}>
                 <dt className="text-[13px] text-white/50">{k}</dt>
@@ -206,6 +205,8 @@ export function Cta() {
               </div>
             ))}
           </dl>
+          </div>
+          <div className="rv"><QuoteForm dark idp="cta" /></div>
         </div>
       </div>
     </section>

@@ -226,9 +226,12 @@ export const makes: { name: string; label: string; slug: string; img: string }[]
   { name: "Packaging", label: "Packaging", slug: "packaging", img: "p17" },
   { name: "Uniforms", label: "Uniforms", slug: "uniforms", img: "p4" },
   { name: "Neon Signs", label: "Signage", slug: "signage", img: "p8" },
+  { name: "Invoice & NCR Books", label: "Print", slug: "corporate-print-merchandise", img: "p16" },
+  { name: "Menus", label: "Restaurants", slug: "menus-for-outlets", img: "p13" },
+  { name: "Logo & Branding", label: "Design", slug: "creative-design-branding", img: "p5" },
 ];
 
-export const strip = ["Signage Letters", "LED Screens", "ACP Cladding", "Neon", "Vehicle Wraps", "UV Printing", "Exhibition Stands", "Uniforms"];
+export const strip = ["Signage Letters", "LED Screens", "ACP Cladding", "Neon Signs", "Vehicle Wraps", "UV Printing", "Exhibition Stands", "Invoice Books", "Uniforms"];
 
 export const steps = [
   { t: "Brief", d: "Tell us what you need on WhatsApp, by phone or in person." },
