@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { LogoBase, LogoWord, MarkBase } from "./ui-logo";
 import { services, site, wa, generalFaq, QUOTE_MSG } from "@/lib/site";
 import { ph, serviceImg, workCats, workItems } from "@/lib/photos";
@@ -433,14 +434,15 @@ export function MakesGrid({ items }: { items: { name: string; label: string; slu
           </Link>
         ))}
       </div>
-      {fine && (
-        <div ref={box} aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-50 hidden md:block">
+      {fine && createPortal(
+        <div ref={box} aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-[60] hidden md:block">
           <div className={`relative h-[260px] w-[200px] overflow-hidden rounded-[14px] shadow-[0_30px_60px_-20px_rgba(0,0,0,.6)] ring-1 ring-white/10 transition-[opacity,transform] duration-300 ease-out ${active === null ? "scale-75 opacity-0" : "scale-100 opacity-100"}`}>
             {items.map((m, i) => (
               <img key={m.name} src={ph(m.img)} alt="" loading="lazy" className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${active === i ? "opacity-100" : "opacity-0"}`} />
             ))}
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
