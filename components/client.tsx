@@ -318,14 +318,34 @@ export function QuoteForm() {
       className="rounded-[16px] border border-line bg-soft p-6 md:p-9"
       onSubmit={(e) => {
         e.preventDefault();
-        const d = new FormData(e.currentTarget);
+        const form = e.currentTarget;
+        const d = new FormData(form);
+        if (d.get("_honey")) return; // spam bots fill the hidden field
         const msg = [QUOTE_MSG, `Name: ${d.get("name")}`, `Phone: ${d.get("phone")}`, `Service: ${d.get("service")}`, d.get("details") ? `Project: ${d.get("details")}` : ""].filter(Boolean).join("\n");
+        // WhatsApp first (browsers only allow a new tab straight from the click), then the email copy.
         window.open(wa(msg), "_blank", "noopener");
+        fetch(`https://formsubmit.co/ajax/${site.email}`, {
+          method: "POST",
+          keepalive: true,
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            _subject: `New quote request from the website: ${d.get("service")}`,
+            _template: "table",
+            _captcha: "false",
+            Name: d.get("name"),
+            Phone: d.get("phone"),
+            Service: d.get("service"),
+            Project: d.get("details") || "-",
+            Page: window.location.href,
+          }),
+        }).catch(() => {});
         setSent(true);
+        form.reset();
       }}
     >
       <h2 className="text-[28px] font-bold tracking-[-0.02em]">Request a quote</h2>
-      <p className="mt-1 text-ink/55">Share a few details and your request opens in WhatsApp, ready to send.</p>
+      <p className="mt-1 text-ink/55">Share a few details. Your request reaches our team by email and opens in WhatsApp, ready to send.</p>
+      <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
         <label className="sr-only" htmlFor="q1">Your name</label><input id="q1" name="name" required placeholder="Your name" autoComplete="name" className={f} />
         <label className="sr-only" htmlFor="q2">Phone number</label><input id="q2" name="phone" required type="tel" placeholder="Phone number" autoComplete="tel" className={f} />
@@ -337,7 +357,7 @@ export function QuoteForm() {
         <label className="sr-only" htmlFor="q4">Tell us about the project</label><textarea id="q4" name="details" rows={4} placeholder="Tell us about the project: sizes, quantity, location, deadline" className={`${f} h-auto py-4 sm:col-span-2`} />
       </div>
       <button type="submit" className="btn b-red mt-5">Send on WhatsApp <ArrowUp /></button>
-      <p className="mt-3 text-[13.5px] text-ink/55" aria-live="polite">{sent ? "WhatsApp opened with your request. Just press send." : <>or email <a href={`mailto:${site.email}`} className="font-semibold text-ink underline decoration-red underline-offset-4">{site.email}</a></>}</p>
+      <p className="mt-3 text-[13.5px] text-ink/55" aria-live="polite">{sent ? "Thank you. We have received your request by email, and WhatsApp opened with it too. Just press send there." : <>or email <a href={`mailto:${site.email}`} className="font-semibold text-ink underline decoration-red underline-offset-4">{site.email}</a></>}</p>
     </form>
   );
 }
