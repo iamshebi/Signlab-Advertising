@@ -13,6 +13,7 @@ export const site = {
   maps: "https://maps.app.goo.gl/1tJJwbiU12ri4ohn8",
   instagram: "https://www.instagram.com/signlab.ae",
   instagramHandle: "@signlab.ae",
+  reviews: "https://g.page/r/CewIcYLPpveFEBM/review",
 };
 
 export const wa = (text: string) => `${site.whatsapp}?text=${encodeURIComponent(text)}`;

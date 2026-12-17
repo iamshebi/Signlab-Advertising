@@ -32,7 +32,7 @@ export const businessLd = {
   openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "09:00", closes: "21:00" }],
   areaServed: ["Ras Al Khaimah", "Dubai", "Sharjah", "Abu Dhabi", "Ajman", "Umm Al Quwain", "Fujairah"].map((name) => ({ "@type": "AdministrativeArea", name })),
   knowsLanguage: ["en", "ar"],
-  sameAs: [site.instagram, site.maps],
+  sameAs: [site.instagram, site.maps, site.reviews],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Signage, printing and branding services",

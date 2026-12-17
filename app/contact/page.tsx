@@ -14,6 +14,7 @@ export default function Contact() {
     ["Email", site.email, `mailto:${site.email}`],
     ["Visit", `${site.address} (Get directions)`, site.maps],
     ["Instagram", site.instagramHandle, site.instagram],
+    ["Worked with us?", "Leave a Google review", site.reviews],
   ];
   return (
     <main>

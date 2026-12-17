@@ -247,6 +247,7 @@ export function Footer() {
             <li><a href={site.phoneHref} className={col}>{site.phone}</a></li>
             <li><a href={`mailto:${site.email}`} className={`${col} break-all`}>{site.email}</a></li>
             <li><a href={site.instagram} target="_blank" rel="noreferrer" className={col}>Instagram {site.instagramHandle}</a></li>
+            <li><a href={site.reviews} target="_blank" rel="noreferrer" className={`${col} font-semibold !text-red`}>Review us on Google</a></li>
           </ul>
         </div>
       </div>
