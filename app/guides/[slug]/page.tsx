@@ -24,7 +24,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const svc = services.find((s) => s.slug === g.service);
   const others = guides.filter((x) => x.slug !== g.slug).slice(0, 4);
   const ld = [
-    { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, url: `${SITE_URL}/guides/${g.slug}`, mainEntityOfPage: `${SITE_URL}/guides/${g.slug}`, author: { "@id": BUSINESS_ID }, publisher: { "@id": BUSINESS_ID }, inLanguage: "en" },
+    { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, url: `${SITE_URL}/guides/${g.slug}`, mainEntityOfPage: `${SITE_URL}/guides/${g.slug}`, image: `${SITE_URL}/opengraph-image`, datePublished: "2026-12-17", dateModified: "2026-12-17", author: { "@id": BUSINESS_ID }, publisher: { "@id": BUSINESS_ID }, inLanguage: "en" },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: g.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
   ];
   return (

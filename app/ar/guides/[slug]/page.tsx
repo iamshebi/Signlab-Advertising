@@ -31,7 +31,7 @@ export default async function ArGuide({ params }: { params: Promise<{ slug: stri
   const svc = arServices.find((s) => s.slug === g.service);
   const others = arGuides.filter((x) => x.slug !== g.slug).slice(0, 4);
   const ld = [
-    { "@context": "https://schema.org", "@type": "Article", inLanguage: "ar", headline: g.title, description: g.description, url: `${SITE_URL}/ar/guides/${g.slug}`, mainEntityOfPage: `${SITE_URL}/ar/guides/${g.slug}`, author: { "@id": BUSINESS_ID }, publisher: { "@id": BUSINESS_ID } },
+    { "@context": "https://schema.org", "@type": "Article", inLanguage: "ar", headline: g.title, description: g.description, url: `${SITE_URL}/ar/guides/${g.slug}`, mainEntityOfPage: `${SITE_URL}/ar/guides/${g.slug}`, image: `${SITE_URL}/opengraph-image`, datePublished: "2026-12-17", dateModified: "2026-12-17", author: { "@id": BUSINESS_ID }, publisher: { "@id": BUSINESS_ID } },
     { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: "ar", mainEntity: g.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
   ];
   return (
