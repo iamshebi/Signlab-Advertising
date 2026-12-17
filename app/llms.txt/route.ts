@@ -18,6 +18,7 @@ export function GET() {
     `- Google Maps: ${site.maps}`,
     `- Instagram: ${site.instagram}`,
     "- Serves: Ras Al Khaimah and all emirates of the UAE (Dubai, Sharjah, Abu Dhabi, Ajman, Umm Al Quwain, Fujairah)",
+    "- Opening hours: every day, 09:00 to 21:00",
     "- Languages: English, Arabic",
     "",
     "## Services",
