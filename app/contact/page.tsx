@@ -5,7 +5,7 @@ import { PageHead, Tag } from "@/components/ui";
 import { MarkBase } from "@/components/ui-logo";
 import { QUOTE_MSG, site, wa } from "@/lib/site";
 
-export const metadata: Metadata = meta("Contact", `Call or WhatsApp Signlab Advertising on ${site.phone}, email ${site.email}, or visit us in Al Dhait, RAK.`, "/contact");
+export const metadata: Metadata = meta("Contact", `Call or WhatsApp Signlab Advertising on ${site.phone}, email ${site.email}, or visit us in Al Dhait, RAK.`, "/contact", "/ar/contact");
 
 export default function Contact() {
   const cards: [string, string, string][] = [

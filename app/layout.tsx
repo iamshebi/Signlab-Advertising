@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
   ...(GOOGLE_VERIFY ? { verification: { google: GOOGLE_VERIFY } } : {}),
   keywords: ["signage company Ras Al Khaimah", "sign boards RAK", "printing press RAK", "LED screens UAE", "vehicle branding RAK", "exhibition stands UAE", "uniform printing RAK", "menu printing", "Signlab Advertising"],
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", languages: { en: "/", ar: "/ar", "x-default": "/" } },
   robots: { index: true, follow: true },
 };
 export const viewport: Viewport = { themeColor: "#ffffff" };

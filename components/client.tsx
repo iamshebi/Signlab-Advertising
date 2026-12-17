@@ -15,6 +15,7 @@ export const navLinks = [
   { href: "/about", label: "About" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
+  { href: "/ar", label: "العربية" },
 ];
 
 export const ArrowUp = () => (
@@ -152,7 +153,7 @@ export function Nav() {
       <Link href="/" aria-label="Signlab Advertising home"><LogoBase className={compact ? "h-9 w-auto" : "h-[42px] w-auto"} word="#ffffff" /></Link>
       <nav className="hidden items-center gap-8 md:flex" aria-label={compact ? "Main, compact" : "Main"}>
         {navLinks.map((l) => {
-          const on = path.startsWith(l.href);
+          const on = path === l.href || path.startsWith(l.href + "/");
           return (
             <Link key={l.href} href={l.href} className={`group relative text-[15px] transition-opacity ${on ? "opacity-100" : "opacity-75 hover:opacity-100"}`}>
               {l.label}
