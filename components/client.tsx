@@ -1,0 +1,343 @@
+"use client";
+
+import Lenis from "lenis";
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { LogoBase, LogoWord, MarkBase } from "./ui-logo";
+import { services, site, wa, generalFaq, QUOTE_MSG } from "@/lib/site";
+import { ph, serviceImg, workCats, workItems } from "@/lib/photos";
+
+export const navLinks = [
+  { href: "/services", label: "Services" },
+  { href: "/work", label: "Work" },
+  { href: "/about", label: "About" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/contact", label: "Contact" },
+];
+
+export const ArrowUp = () => (
+  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" /></svg>
+);
+
+let lenis: Lenis | null = null;
+let firstPage = true;
+
+/**
+ * All scroll motion in one place, run on every animation frame:
+ * smooth scrolling (Lenis), reveals (.rv, .rvi), statement words lighting up,
+ * photo rows drifting, gentle parallax, the hero easing away, and a product strip
+ * whose speed follows the scroll.
+ */
+export function Motion() {
+  const path = usePathname();
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduced && !lenis) {
+      lenis = new Lenis({ duration: 1.25, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), wheelMultiplier: 0.9 });
+    }
+    let id = 0;
+    let mx = 0;
+    const vh = () => window.innerHeight;
+    const frame = (t: number) => {
+      lenis?.raf(t);
+      const v = lenis ? lenis.velocity : 0;
+      const h = vh();
+      // Statement words: fully lit by the time the block is in the upper half of the screen.
+      document.querySelectorAll<HTMLElement>("[data-words]").forEach((el) => {
+        const b = el.getBoundingClientRect();
+        if (b.bottom < -50 || b.top > h + 50) return;
+        const p = Math.min(1, Math.max(0, (h * 0.92 - b.top) / (h * 0.45 + b.height * 0.4)));
+        const ws = el.querySelectorAll<HTMLElement>(".word");
+        ws.forEach((w, i) => w.style.setProperty("--w", Math.min(1, Math.max(0, p * ws.length * 1.1 - i)).toFixed(3)));
+      });
+      // Photo rows drift sideways as you scroll past.
+      document.querySelectorAll<HTMLElement>("[data-drift]").forEach((el) => {
+        const b = el.getBoundingClientRect();
+        if (b.bottom < 0 || b.top > h) return;
+        const p = (h - b.top) / (h + b.height);
+        el.style.transform = `translate3d(${(-p * Number(el.dataset.drift)).toFixed(1)}px,0,0)`;
+      });
+      // Gentle parallax: element moves at a fraction of the scroll.
+      document.querySelectorAll<HTMLElement>("[data-parallax]").forEach((el) => {
+        const b = el.parentElement!.getBoundingClientRect();
+        if (b.bottom < 0 || b.top > h) return;
+        const off = (b.top + b.height / 2 - h / 2) * Number(el.dataset.parallax);
+        el.style.transform = `translate3d(0,${off.toFixed(1)}px,0)`;
+      });
+      // Hero content eases up and fades as it scrolls away.
+      document.querySelectorAll<HTMLElement>("[data-heroout]").forEach((el) => {
+        const y = window.scrollY;
+        const k = Math.min(1, y / (h * 0.8));
+        el.style.transform = `translate3d(0,${(-k * 60).toFixed(1)}px,0)`;
+        el.style.opacity = String(1 - k * 0.85);
+      });
+      // Product strip: steady drift that speeds up with scrolling.
+      document.querySelectorAll<HTMLElement>("[data-marquee]").forEach((el) => {
+        mx -= 0.45 + Math.min(6, Math.abs(v) * 0.25);
+        const half = el.scrollWidth / 2;
+        if (half && -mx > half) mx += half;
+        el.style.transform = `translate3d(${mx.toFixed(1)}px,0,0)`;
+      });
+      id = requestAnimationFrame(frame);
+    };
+    if (!reduced) id = requestAnimationFrame(frame);
+    else document.querySelectorAll<HTMLElement>(".word").forEach((w) => w.style.setProperty("--w", "1"));
+    return () => cancelAnimationFrame(id);
+  }, []);
+  useEffect(() => {
+    if (lenis) lenis.scrollTo(0, { immediate: true }); else window.scrollTo(0, 0);
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+    const t = setTimeout(() => document.querySelectorAll(".rv:not(.in), .rvi:not(.in)").forEach((el) => io.observe(el)), 60);
+    return () => { clearTimeout(t); io.disconnect(); };
+  }, [path]);
+  return null;
+}
+
+/** First visit: the logo builds itself on black, then the screen lifts away to the page. */
+export function Intro() {
+  // Visible from the first paint; CSS hides it entirely on visits without the intro.
+  const [show, setShow] = useState(true);
+  useEffect(() => {
+    if (!document.documentElement.classList.contains("intro-on")) { setShow(false); return; }
+    window.scrollTo(0, 0);
+    lenis?.stop();
+    const t = setTimeout(() => { setShow(false); lenis?.start(); }, 1900);
+    return () => clearTimeout(t);
+  }, []);
+  return (
+    <div id="intro" aria-hidden="true" className={`intro fixed inset-0 z-[200] grid place-items-center bg-white ${show ? "" : "intro-done"}`}>
+      <div className="flex items-center gap-4">
+        <MarkBase className="intro-mark h-16 w-auto md:h-20" />
+        <div className="overflow-hidden"><LogoWord color="#0a0a0a" className="intro-word h-[46px] w-auto md:h-[58px]" /></div>
+      </div>
+      <span className="intro-bar absolute bottom-0 left-0 h-[3px] bg-red" />
+    </div>
+  );
+}
+
+/** Between pages: a dark panel with a thin red light lifts off the new page. */
+export function PageCurtain() {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    if (firstPage) { firstPage = false; return; }
+    setOn(true);
+    const t = setTimeout(() => setOn(false), 1200);
+    return () => clearTimeout(t);
+  }, []);
+  if (!on) return null;
+  return <div aria-hidden="true" className="curtain pointer-events-none fixed inset-0 z-[150] bg-soft"><span className="absolute inset-x-0 bottom-0 h-[3px] bg-red" /></div>;
+}
+
+/** Navigation inside the dark hero card, plus a compact bar that slides in after scrolling. */
+export function Nav() {
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    const on = () => setStuck(window.scrollY > 520);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+  useEffect(() => setOpen(false), [path]);
+  useEffect(() => {
+    document.documentElement.style.overflow = open ? "hidden" : "";
+    if (open) lenis?.stop(); else lenis?.start();
+  }, [open]);
+
+  const bar = (compact: boolean) => (
+    <div className={`flex items-center justify-between gap-6 ${compact ? "h-16" : "h-[84px]"}`}>
+      <Link href="/" aria-label="Signlab Advertising home"><LogoBase className={compact ? "h-9 w-auto" : "h-[42px] w-auto"} /></Link>
+      <nav className="hidden items-center gap-8 md:flex" aria-label={compact ? "Main, compact" : "Main"}>
+        {navLinks.map((l) => {
+          const on = path.startsWith(l.href);
+          return (
+            <Link key={l.href} href={l.href} className={`group relative text-[15px] transition-opacity ${on ? "opacity-100" : "opacity-75 hover:opacity-100"}`}>
+              {l.label}
+              <span className={`absolute -bottom-[5px] left-0 h-[2px] bg-red transition-all duration-500 ${on ? "w-full" : "w-0 group-hover:w-full"}`} />
+            </Link>
+          );
+        })}
+      </nav>
+      <div className="flex items-center gap-2.5">
+        <a href={wa(QUOTE_MSG)} target="_blank" rel="noreferrer" className="btn b-red hidden !h-[42px] sm:inline-flex">Get a quote <ArrowUp /></a>
+        <button onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"} className="relative grid h-11 w-11 place-items-center rounded-full border border-ink/20 md:hidden">
+          <span className={`absolute h-[2px] w-5 bg-ink transition duration-500 ${open ? "rotate-45" : "-translate-y-[4px]"}`} />
+          <span className={`absolute h-[2px] w-5 bg-ink transition duration-500 ${open ? "-rotate-45" : "translate-y-[4px]"}`} />
+        </button>
+      </div>
+    </div>
+  );
+
+  return (
+    <>
+      <header className="relative z-20 w-full px-5 text-ink md:px-12">{bar(false)}</header>
+      <div className={`fixed inset-x-0 top-3 z-50 px-3 text-ink transition-all duration-700 [transition-timing-function:var(--ease-out)] md:px-6 ${stuck || open ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-24 opacity-0"}`}>
+        <div className="mx-auto max-w-[1312px] rounded-[16px] border border-line bg-white/90 px-4 shadow-[0_12px_40px_-18px_rgba(0,0,0,.35)] backdrop-blur-md md:px-6">{bar(true)}</div>
+      </div>
+      <div className={`fixed inset-0 z-40 flex flex-col bg-white px-5 pt-24 text-ink transition-[clip-path] duration-700 [transition-timing-function:var(--ease-out)] md:hidden ${open ? "[clip-path:inset(0_0_0_0)]" : "pointer-events-none [clip-path:inset(0_0_100%_0)]"}`} aria-hidden={!open}>
+        <nav className="flex flex-1 flex-col justify-center gap-1" aria-label="Mobile">
+          {[{ href: "/", label: "Home" }, ...navLinks].map((l, i) => (
+            <Link key={l.href} href={l.href} tabIndex={open ? 0 : -1} className="flex items-baseline gap-4 py-1 text-[11vw] font-semibold tracking-[-0.03em]" style={{ transition: `opacity .6s ${0.1 + i * 0.05}s, transform .6s ${0.1 + i * 0.05}s`, opacity: open ? 1 : 0, transform: open ? "none" : "translateY(20px)" }}>
+              <span className="text-[13px] font-semibold tracking-normal text-red">0{i + 1}</span>{l.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="grid grid-cols-2 gap-3 border-t border-line py-7 text-[15px] text-ink/65">
+          <a href={site.phoneHref} tabIndex={open ? 0 : -1}>{site.phone}</a>
+          <a href={site.whatsapp} target="_blank" rel="noreferrer" tabIndex={open ? 0 : -1}>WhatsApp</a>
+          <a href={`mailto:${site.email}`} className="break-all" tabIndex={open ? 0 : -1}>{site.email}</a>
+          <a href={site.instagram} target="_blank" rel="noreferrer" tabIndex={open ? 0 : -1}>{site.instagramHandle}</a>
+        </div>
+      </div>
+    </>
+  );
+}
+
+/** Numbers count up once they come into view. */
+export function Count({ to, suffix = "" }: { to: number; suffix?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [v, setV] = useState(to);
+  useEffect(() => {
+    const el = ref.current!;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setV(0);
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const step = (t: number) => { const k = Math.min(1, (t - t0) / 1400); setV(Math.round(to * (1 - Math.pow(1 - k, 4)))); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }, { threshold: 0.6 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [to]);
+  return <span ref={ref}>{v}{suffix}</span>;
+}
+
+/** Home services list: numbered rows on red dotted rules; hovering a row swaps the photo. */
+export function ServiceList() {
+  const [a, setA] = useState(0);
+  return (
+    <div className="grid gap-16 lg:grid-cols-[1.5fr_1fr]">
+      <div>
+        {services.map((s, i) => {
+          const on = a === i;
+          return (
+            <Link
+              key={s.slug}
+              href={`/services/${s.slug}`}
+              onMouseEnter={() => setA(i)}
+              onFocus={() => setA(i)}
+              className="group grid grid-cols-1 items-center gap-3 border-t border-dashed border-red/50 py-[26px] md:grid-cols-[80px_1fr_44px]"
+            >
+              <span className={`text-[14px] font-semibold transition-colors duration-500 ${on ? "text-red" : "text-white/40"}`}>[{String(i + 1).padStart(2, "0")}]</span>
+              <span>
+                <span className={`block text-[22px] font-semibold tracking-[-0.02em] transition-colors duration-500 md:text-[34px] ${on ? "text-white" : "text-white/55"}`}>{s.title}</span>
+                <span className={`grid transition-[grid-template-rows,opacity] duration-700 [transition-timing-function:var(--ease-out)] ${on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+                  <span className="overflow-hidden"><span className="block max-w-[52ch] pt-2 text-white/55">{s.short}</span></span>
+                </span>
+              </span>
+              <span className={`hidden h-[42px] w-[42px] place-items-center rounded-full transition-all duration-500 md:grid ${on ? "scale-100 bg-red" : "scale-90 bg-white/8"}`}><ArrowUp /></span>
+            </Link>
+          );
+        })}
+      </div>
+      <div className="hidden lg:block">
+        <div className="sticky top-28 h-[560px] overflow-hidden rounded-[16px] bg-coal">
+          {services.map((s, i) => (
+            <Image key={s.slug} src={ph(serviceImg[s.slug])} alt={s.title} fill sizes="34vw" className={`object-cover transition-[opacity,transform,clip-path] duration-[1100ms] [transition-timing-function:var(--ease-out)] ${a === i ? "scale-100 opacity-100 [clip-path:inset(0_0_0_0)]" : "scale-110 opacity-0 [clip-path:inset(0_0_100%_0)]"}`} />
+          ))}
+          <span className="absolute bottom-4 left-4 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-ink">{services[a].items.length} {services[a].itemsLabel ? "categories" : "products"}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Work gallery with category filter; items fade and settle when the filter changes. */
+export function WorkGrid() {
+  const [cat, setCat] = useState("All");
+  const items = workItems.filter((w) => cat === "All" || w.cat === cat);
+  const cols: typeof items[] = [[], [], []];
+  items.forEach((w, i) => cols[i % 3].push(w));
+  const hts = ["h-[440px]", "h-[340px]", "h-[400px]", "h-[360px]", "h-[460px]"];
+  return (
+    <>
+      <div className="mb-10 flex flex-wrap gap-2" role="tablist" aria-label="Filter work">
+        {workCats.map((c) => (
+          <button key={c} role="tab" aria-selected={cat === c} onClick={() => setCat(c)} className={`rounded-full border px-4 py-[9px] text-[14px] font-semibold transition-colors duration-300 ${cat === c ? "border-ink bg-ink text-white" : "border-line hover:border-ink"}`}>{c}</button>
+        ))}
+      </div>
+      <div key={cat} className="grid gap-[22px] md:grid-cols-3">
+        {cols.map((col, ci) => (
+          <div key={ci} className="flex flex-col gap-[22px]">
+            {col.map((w, j) => (
+              <figure key={w.p} className="rise group" style={{ ["--d" as string]: `${(ci * 0.08 + j * 0.1).toFixed(2)}s` }}>
+                <div className={`relative overflow-hidden rounded-[16px] bg-soft ${hts[(ci + j) % 5]}`}>
+                  <Image src={ph(w.p)} alt={w.title} fill sizes="(min-width:768px) 30vw, 92vw" className="object-cover transition-transform duration-1000 [transition-timing-function:var(--ease-out)] group-hover:scale-[1.05]" />
+                </div>
+                <figcaption className="mt-2.5 flex justify-between text-[15px]"><b className="font-semibold">{w.title}</b><span className="text-[13px] text-ink/55">{w.cat}</span></figcaption>
+              </figure>
+            ))}
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+/** FAQ list: one open at a time, smooth open and close. */
+export function Faq({ items = generalFaq }: { items?: typeof generalFaq }) {
+  const [o, setO] = useState(0);
+  return (
+    <div>
+      {items.map((f, i) => (
+        <div key={i} className="border-t border-line">
+          <button onClick={() => setO(o === i ? -1 : i)} aria-expanded={o === i} className="grid w-full grid-cols-[1fr_36px] items-center gap-5 py-[26px] text-left">
+            <span className="text-[19px] font-semibold md:text-[21px]">{f.q}</span>
+            <span className={`grid h-[34px] w-[34px] place-items-center rounded-full text-[18px] transition-all duration-500 ${o === i ? "rotate-45 bg-red text-white" : "border border-line"}`}>+</span>
+          </button>
+          <div className={`grid transition-[grid-template-rows] duration-700 [transition-timing-function:var(--ease-out)] ${o === i ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+            <div className="overflow-hidden"><p className="max-w-[70ch] pb-7 text-ink/55">{f.a}</p></div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Quote form: builds a WhatsApp message (nothing is stored or sent to a server). */
+export function QuoteForm() {
+  const [sent, setSent] = useState(false);
+  const f = "h-[54px] w-full rounded-[12px] border border-line bg-white px-[18px] text-[15px] outline-none transition-colors focus:border-red";
+  return (
+    <form
+      className="rounded-[16px] border border-line bg-soft p-6 md:p-9"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const d = new FormData(e.currentTarget);
+        const msg = [QUOTE_MSG, `Name: ${d.get("name")}`, `Phone: ${d.get("phone")}`, `Service: ${d.get("service")}`, d.get("details") ? `Project: ${d.get("details")}` : ""].filter(Boolean).join("\n");
+        window.open(wa(msg), "_blank", "noopener");
+        setSent(true);
+      }}
+    >
+      <h2 className="text-[28px] font-bold tracking-[-0.02em]">Request a quote</h2>
+      <p className="mt-1 text-ink/55">Share a few details and your request opens in WhatsApp, ready to send.</p>
+      <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        <label className="sr-only" htmlFor="q1">Your name</label><input id="q1" name="name" required placeholder="Your name" autoComplete="name" className={f} />
+        <label className="sr-only" htmlFor="q2">Phone number</label><input id="q2" name="phone" required type="tel" placeholder="Phone number" autoComplete="tel" className={f} />
+        <label className="sr-only" htmlFor="q3">What do you need?</label>
+        <select id="q3" name="service" className={`${f} sm:col-span-2`} defaultValue="">
+          <option value="" disabled>What do you need?</option>
+          {services.map((s) => <option key={s.slug}>{s.title}</option>)}<option>Something else</option>
+        </select>
+        <label className="sr-only" htmlFor="q4">Tell us about the project</label><textarea id="q4" name="details" rows={4} placeholder="Tell us about the project: sizes, quantity, location, deadline" className={`${f} h-auto py-4 sm:col-span-2`} />
+      </div>
+      <button type="submit" className="btn b-red mt-5">Send on WhatsApp <ArrowUp /></button>
+      <p className="mt-3 text-[13.5px] text-ink/55" aria-live="polite">{sent ? "WhatsApp opened with your request. Just press send." : <>or email <a href={`mailto:${site.email}`} className="font-semibold text-ink underline decoration-red underline-offset-4">{site.email}</a></>}</p>
+    </form>
+  );
+}
