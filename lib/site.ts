@@ -112,7 +112,7 @@ export const services: Service[] = [
   {
     slug: "corporate-print-merchandise",
     title: "Corporate Print, Stationery & Merchandise",
-    short: "Business cards, brochures, custom invoices, mugs, bags and trophies that carry your brand.",
+    short: "Business cards, PVC and NFC cards, brochures, custom invoices, mugs, bags and trophies that carry your brand.",
     intro: "Good print builds trust before you say a word. We produce stationery, marketing print and branded merchandise on quality materials with careful finishing.",
     items: [
       { name: "Business Cards", text: "Premium cards with options for special stocks and finishes." },
@@ -127,6 +127,9 @@ export const services: Service[] = [
       { name: "Custom Invoices", text: "Invoice and bill books designed to your needs, with your logo, layout, numbering and number of copies." },
       { name: "NCR Books", text: "Invoice, receipt and delivery books in duplicate or triplicate." },
       { name: "ID Cards & Name Badges", text: "Staff ID cards, lanyards and pin badges." },
+      { name: "PVC Cards", text: "Durable plastic cards for business cards, membership, loyalty, gift and access cards, printed in full colour." },
+      { name: "NFC Cards", text: "Smart business cards that share your contact details, website or social media with one tap on a phone." },
+      { name: "NFC Tags & Review Stands", text: "NFC stickers, keytags and stands that open your Google review page, menu or WhatsApp with one tap." },
       { name: "Diaries & Pens", text: "Branded diaries and pens for teams, clients and corporate gifts." },
       { name: "Mug Print", text: "Branded mugs for teams, gifts and giveaways." },
       { name: "Bag Print", text: "Paper and fabric bags carrying your logo out of the door." },
@@ -135,6 +138,7 @@ export const services: Service[] = [
     faq: [
       { q: "What is an NCR book?", a: "An NCR book is a carbonless form book. Each page prints onto copies underneath, giving you duplicate or triplicate invoices, receipts or delivery notes without carbon paper." },
       { q: "Can you match my brand colours in print?", a: "Yes. Send us your logo files and brand colours (Pantone or CMYK values if you have them) and we will check the design before printing." },
+      { q: "What is an NFC card?", a: "An NFC card looks like a normal business or PVC card, but has a small chip inside. When someone taps it on their phone, it opens your contact details, website, social media or Google review page, with no app needed." },
       { q: "Which items can you brand with my logo?", a: "Mugs, paper and fabric bags, ID cards, lanyards, trophies and mementos, plus stickers and labels for your products." },
     ],
   },
