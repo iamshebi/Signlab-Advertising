@@ -214,4 +214,41 @@ export const guides: Guide[] = [
       { q: "Which uniform printing methods does Signlab offer?", a: "Signlab Advertising offers screen printing, DTF printing, heat transfer and embroidery, and recommends the right method for the fabric, quantity and washing." },
     ],
   },
+  {
+    slug: "how-to-get-more-google-reviews",
+    title: "How to get more Google reviews for your shop",
+    short: "Getting more Google reviews",
+    description: "Simple, honest ways for UAE shops, restaurants and clinics to collect more Google reviews: when to ask, how to make it easy, and what to avoid.",
+    service: "exhibition-displays",
+    sections: [
+      { h: "Why reviews matter", p: ["When people search for a business on Google Maps, they compare stars and read recent reviews before they call or visit. A steady flow of genuine reviews helps customers trust you and helps your listing appear for local searches."] },
+      { h: "Ask at the right moment", p: ["The best time to ask is right after a good experience: when a customer thanks you, collects their order or finishes their visit. A short, polite request at that moment works better than a message weeks later."] },
+      { h: "Make it take seconds", p: ["Most people will leave a review if it is quick. Put your Google review link on a QR code stand at the counter or reception, on receipts and invoices, and in your WhatsApp thank-you message, so customers can open the review page with one scan or tap."] },
+      { h: "Reply to every review", p: ["Thank customers for positive reviews and answer any complaint calmly, offering to put things right. Future customers read your replies as much as the reviews."] },
+      { h: "What to avoid", p: ["Never buy reviews, write them yourself or offer rewards only for five stars. This breaks Google's rules and can get reviews removed or your listing restricted. Ask every customer for honest feedback instead."] },
+    ],
+    faq: [
+      { q: "What is the easiest way to collect Google reviews?", a: "Put your Google review link on a QR code stand at the counter and in your WhatsApp thank-you message, then ask customers right after a good experience." },
+      { q: "Can I offer a discount for reviews?", a: "Google's rules do not allow rewards in exchange for reviews. Ask every customer for honest feedback without any incentive." },
+      { q: "Does Signlab make Google review QR stands?", a: "Yes. Signlab Advertising makes acrylic Google review QR stands in your brand colours, with an optional NFC tap, from its workshop in Al Dhait, Ras Al Khaimah." },
+    ],
+  },
+  {
+    slug: "what-is-an-nfc-business-card",
+    title: "What is an NFC business card, and do you need one?",
+    short: "NFC business cards explained",
+    description: "NFC business cards explained simply: how the tap works, what you can share, how they compare with paper and PVC cards, and who they suit.",
+    service: "corporate-print-merchandise",
+    sections: [
+      { h: "How an NFC card works", p: ["An NFC card looks like a normal business card but has a small chip inside. When someone holds it near a modern smartphone, the phone opens a link stored on the chip, such as your contact details, website or social media. No app is needed on most phones."] },
+      { h: "What you can share", p: ["The chip usually opens a web page or a contact file. That page can hold your phone number, WhatsApp, email, website, location and social links, and you can often update it without printing a new card."] },
+      { h: "NFC, PVC or paper?", p: ["Paper cards are low cost and suit large quantities. PVC cards are plastic, durable and feel premium. NFC cards are usually made of PVC with a chip added, and suit people who meet many contacts and want to share details quickly. Many businesses keep paper cards and give NFC cards to their sales team."] },
+      { h: "Add a QR code too", p: ["Not every phone has NFC switched on. Printing a QR code on the back of the card gives everyone a second way to open the same link."] },
+    ],
+    faq: [
+      { q: "Do NFC business cards work with all phones?", a: "Most modern smartphones can read NFC cards, but some have NFC switched off, so a QR code on the card is a useful backup." },
+      { q: "Can I change the details on an NFC card?", a: "If the chip opens a web page that you control, you can update that page without printing a new card." },
+      { q: "Does Signlab print NFC and PVC cards?", a: "Yes. Signlab Advertising prints PVC cards and NFC business cards, plus NFC tags and review stands, from its workshop in Al Dhait, Ras Al Khaimah." },
+    ],
+  },
 ];
