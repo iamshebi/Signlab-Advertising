@@ -55,7 +55,7 @@ export const businessLd = {
   areaServed: ["Ras Al Khaimah", "Dubai", "Sharjah", "Abu Dhabi", "Ajman", "Umm Al Quwain", "Fujairah"].map((name) => ({ "@type": "AdministrativeArea", name })),
   knowsLanguage: ["en", "ar"],
   knowsAbout: ["Signage", "LED screens", "Shop signs", "Large format printing", "Vehicle wraps", "Exhibition stands", "Corporate printing", "Packaging", "Uniform printing", "Menu design", "Branding"],
-  sameAs: [site.instagram, site.maps, site.reviews],
+  sameAs: [site.instagram, "https://www.facebook.com/profile.php?id=61597702412564", site.maps, site.reviews],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Signage, printing and branding services",
