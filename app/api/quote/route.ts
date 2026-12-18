@@ -2,6 +2,7 @@ import nodemailer from "nodemailer";
 import { site } from "@/lib/site";
 
 export const runtime = "nodejs";
+export const maxDuration = 30;
 
 const clean = (v: unknown, max = 2000) => String(v ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
 
@@ -28,7 +29,21 @@ export async function POST(req: Request) {
 
   const user = process.env.ZOHO_SMTP_USER;
   const pass = process.env.ZOHO_SMTP_PASS;
-  if (!user || !pass) return Response.json({ ok: false, error: "email-not-configured" }, { status: 503 });
+
+  // Fallback: FormSubmit, sent from the server (used until Zoho SMTP is set, or if it fails).
+  const viaFormSubmit = async () => {
+    const r = await fetch(`https://formsubmit.co/ajax/${site.email}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ _subject: `New quote request: ${service} (${name})`, _template: "table", _captcha: "false", Name: name, Phone: phone, Service: service, Project: details, Language: lang === "ar" ? "Arabic" : "English", Page: page }),
+      signal: AbortSignal.timeout(20000),
+    });
+    return r.ok;
+  };
+  if (!user || !pass) {
+    const ok = await viaFormSubmit().catch(() => false);
+    return Response.json({ ok }, { status: ok ? 200 : 502 });
+  }
 
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
   const rows: [string, string][] = [["Name", name], ["Phone", phone], ["Service", service], ["Project", details], ["Language", lang === "ar" ? "Arabic" : "English"], ["Page", page]];
@@ -43,7 +58,8 @@ export async function POST(req: Request) {
     });
     return Response.json({ ok: true });
   } catch (e) {
-    console.error("quote email failed", e);
-    return Response.json({ ok: false, error: "send-failed" }, { status: 502 });
+    console.error("quote email via Zoho failed, trying FormSubmit", e);
+    const ok = await viaFormSubmit().catch(() => false);
+    return Response.json({ ok }, { status: ok ? 200 : 502 });
   }
 }
