@@ -13,8 +13,8 @@ const GOOGLE_VERIFY = "";
 
 export const metadata: Metadata = {
   metadataBase: new URL(URL_),
-  title: { default: "Signlab Advertising | Signage, Printing & Branding Company in Ras Al Khaimah, UAE", template: "%s | Signlab Advertising" },
-  description: "Signlab Advertising designs, prints and installs signage letters, LED screens, shop signs, vehicle wraps, exhibition stands, uniforms, menus and print. Based in Al Dhait, RAK, serving the whole UAE.",
+  title: { default: "Signlab Advertising | Signage & Branding in Ras Al Khaimah", template: "%s | Signlab Advertising" },
+  description: "Signlab Advertising designs, prints and installs shop signs, LED screens, vehicle wraps, exhibition stands, uniforms and menus. Al Dhait, RAK, serving all UAE.",
   openGraph: { type: "website", siteName: "Signlab Advertising", url: "/", locale: "en_AE", title: "Signlab Advertising | Your complete signage & branding partner", description: "Signage, printing and branding from RAK, across the UAE. Design, print and install, all under one roof." },
   twitter: { card: "summary_large_image" },
   ...(GOOGLE_VERIFY ? { verification: { google: GOOGLE_VERIFY } } : {}),

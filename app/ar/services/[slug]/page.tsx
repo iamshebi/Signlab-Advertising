@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArCta, ArHead } from "@/components/ar";
-import { BUSINESS_ID } from "@/lib/seo";
+import { BUSINESS_ID, OG, clamp } from "@/lib/seo";
 import { wa } from "@/lib/site";
 import { arServices } from "@/lib/site-ar";
 import { arGuides } from "@/lib/guides-ar";
@@ -17,10 +17,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const s = arServices.find((x) => x.slug === slug);
   if (!s) return {};
   return {
-    title: { absolute: `${s.title} في رأس الخيمة والإمارات | ساين لاب للإعلان` },
-    description: s.intro,
+    title: { absolute: `${s.title} في رأس الخيمة | ساين لاب` },
+    description: clamp(s.intro),
     alternates: { canonical: `/ar/services/${s.slug}`, languages: { en: `/services/${s.slug}`, ar: `/ar/services/${s.slug}`, "x-default": `/services/${s.slug}` } },
-    openGraph: { type: "website", siteName: "Signlab Advertising", url: `/ar/services/${s.slug}`, locale: "ar_AE", title: s.title, description: s.intro },
+    openGraph: { type: "website", siteName: "Signlab Advertising", url: `/ar/services/${s.slug}`, locale: "ar_AE", images: [OG], title: s.title, description: clamp(s.intro) },
   };
 }
 
@@ -31,7 +31,7 @@ export default async function ArService({ params }: { params: Promise<{ slug: st
   const s = arServices[idx];
   const next = arServices[(idx + 1) % arServices.length];
   const ld = [
-    { "@context": "https://schema.org", "@type": "Service", inLanguage: "ar", name: s.title, description: s.intro, url: `${SITE_URL}/ar/services/${s.slug}`, provider: { "@id": BUSINESS_ID }, areaServed: { "@type": "Country", name: "United Arab Emirates" } },
+    { "@context": "https://schema.org", "@type": "Service", inLanguage: "ar", name: s.title, description: clamp(s.intro), url: `${SITE_URL}/ar/services/${s.slug}`, provider: { "@id": BUSINESS_ID }, areaServed: { "@type": "Country", name: "United Arab Emirates" } },
     { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: "ar", mainEntity: s.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
   ];
   return (

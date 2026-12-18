@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { OG } from "@/lib/seo";
 import Link from "next/link";
 import { ArCta, ArHead } from "@/components/ar";
 import { site, wa } from "@/lib/site";
 import { arFaq, arIndustries, arServices, arSite, arSteps, arWhy } from "@/lib/site-ar";
 
 export const metadata: Metadata = {
-  title: { absolute: "ساين لاب للإعلان | لوحات إعلانية وطباعة وهوية تجارية في رأس الخيمة، الإمارات" },
-  description: "ساين لاب للإعلان (Signlab Advertising) في الظيت، رأس الخيمة: تصميم وطباعة وتركيب اللوحات الإعلانية والحروف البارزة وشاشات LED وتغليف المركبات وأجنحة المعارض والزي الموحد وقوائم الطعام، لجميع إمارات الدولة.",
+  title: { absolute: "ساين لاب للإعلان | لوحات وطباعة وهوية تجارية في رأس الخيمة" },
+  description: "ساين لاب للإعلان في الظيت، رأس الخيمة: تصميم وطباعة وتركيب اللوحات والحروف البارزة وشاشات LED وتغليف المركبات والمعارض والزي الموحد وقوائم الطعام لكل الإمارات.",
   alternates: { canonical: "/ar", languages: { en: "/", ar: "/ar", "x-default": "/" } },
-  openGraph: { type: "website", siteName: "Signlab Advertising", url: "/ar", locale: "ar_AE", title: "ساين لاب للإعلان | شريكك المتكامل في اللوحات والهوية التجارية", description: "لوحات إعلانية وطباعة وهوية تجارية من رأس الخيمة لجميع الإمارات. تصميم وطباعة وتركيب تحت سقف واحد." },
+  openGraph: { type: "website", siteName: "Signlab Advertising", url: "/ar", locale: "ar_AE", images: [OG], title: "ساين لاب للإعلان | شريكك المتكامل في اللوحات والهوية التجارية", description: "لوحات إعلانية وطباعة وهوية تجارية من رأس الخيمة لجميع الإمارات. تصميم وطباعة وتركيب تحت سقف واحد." },
 };
 
 export default function ArHome() {

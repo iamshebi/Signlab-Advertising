@@ -1,5 +1,6 @@
 import { areas, generalFaq, services, site } from "@/lib/site";
 import { SITE_URL } from "@/lib/url";
+import { industries } from "@/lib/site";
 import { guides } from "@/lib/guides";
 
 export const dynamic = "force-static";
@@ -24,6 +25,9 @@ export function GET() {
     "",
     "## Services",
     ...services.flatMap((s) => [`- [${s.title}](${SITE_URL}/services/${s.slug}): ${s.short} Includes: ${s.items.map((i) => i.name).join(", ")}.`]),
+    "",
+    "## Industries served",
+    industries.join(", "),
     "",
     "## How it works",
     "Brief, site inspection with measurements and a clear quotation, design and mock-up, production, installation on site. One team handles the whole job.",

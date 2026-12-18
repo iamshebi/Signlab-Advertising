@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArCta, ArHead } from "@/components/ar";
-import { BUSINESS_ID } from "@/lib/seo";
+import { BUSINESS_ID, OG } from "@/lib/seo";
 import { wa } from "@/lib/site";
 import { arServices } from "@/lib/site-ar";
 import { arGuides } from "@/lib/guides-ar";
@@ -17,10 +17,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const g = arGuides.find((x) => x.slug === slug);
   if (!g) return {};
   return {
-    title: { absolute: `${g.title} | ساين لاب للإعلان` },
+    title: { absolute: `${g.title} | ساين لاب` },
     description: g.description,
     alternates: { canonical: `/ar/guides/${g.slug}`, languages: { en: `/guides/${g.slug}`, ar: `/ar/guides/${g.slug}`, "x-default": `/guides/${g.slug}` } },
-    openGraph: { type: "article", siteName: "Signlab Advertising", url: `/ar/guides/${g.slug}`, locale: "ar_AE", title: g.title, description: g.description },
+    openGraph: { type: "article", siteName: "Signlab Advertising", url: `/ar/guides/${g.slug}`, locale: "ar_AE", images: [OG], title: g.title, description: g.description },
   };
 }
 

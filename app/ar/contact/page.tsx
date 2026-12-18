@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG } from "@/lib/seo";
 import { ArHead } from "@/components/ar";
 import { QuoteForm } from "@/components/client";
 import { site, wa } from "@/lib/site";
@@ -7,6 +8,7 @@ import { arServices, arSite } from "@/lib/site-ar";
 export const metadata: Metadata = {
   title: { absolute: "تواصل معنا | ساين لاب للإعلان، الظيت، رأس الخيمة" },
   description: "اتصل أو راسل ساين لاب للإعلان على واتساب ‎+971 55 336 3202، أو عبر البريد info@signlabadvertising.ae، أو زورنا في الظيت، رأس الخيمة.",
+  openGraph: { type: "website", siteName: "Signlab Advertising", url: "/ar/contact", locale: "ar_AE", images: [OG] },
   alternates: { canonical: "/ar/contact", languages: { en: "/contact", ar: "/ar/contact", "x-default": "/contact" } },
 };
 

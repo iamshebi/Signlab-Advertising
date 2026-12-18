@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG } from "@/lib/seo";
 import Link from "next/link";
 import { ArCta, ArHead } from "@/components/ar";
 import { arGuides } from "@/lib/guides-ar";
@@ -6,6 +7,7 @@ import { arGuides } from "@/lib/guides-ar";
 export const metadata: Metadata = {
   title: { absolute: "أدلة اللوحات الإعلانية والهوية التجارية | ساين لاب للإعلان" },
   description: "أدلة عملية من ساين لاب للإعلان لاختيار لوحات المحلات، والفرق بين الفليكس وACP وLED، وتغليف المركبات، والقوائم ثنائية اللغة، والزي الموحد في الإمارات.",
+  openGraph: { type: "website", siteName: "Signlab Advertising", url: "/ar/guides", locale: "ar_AE", images: [OG] },
   alternates: { canonical: "/ar/guides", languages: { en: "/guides", ar: "/ar/guides", "x-default": "/guides" } },
 };
 
