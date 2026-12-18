@@ -352,12 +352,18 @@ export function QuoteForm({ dark = false, lang = "en", idp = "q", options }: { d
         const msg = [t.hello, `${t.lName}: ${d.get("name")}`, `${t.lPhone}: ${d.get("phone")}`, `${t.lService}: ${d.get("service")}`, d.get("details") ? `${t.lProject}: ${d.get("details")}` : ""].filter(Boolean).join("\n");
         // WhatsApp first (browsers only allow a new tab straight from the click), then the email copy.
         window.open(wa(msg), "_blank", "noopener");
-        fetch("/api/quote", {
-          method: "POST",
-          keepalive: true,
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name: d.get("name"), phone: d.get("phone"), service: d.get("service"), details: d.get("details") || "", lang, page: window.location.href, _honey: d.get("_honey") || "" }),
-        }).catch(() => {});
+        const payload = { name: d.get("name"), phone: d.get("phone"), service: d.get("service"), details: d.get("details") || "", lang, page: window.location.href };
+        // Email copy to info@: Signlab's Zoho mailbox first; if that is not set up or fails, FormSubmit from the browser.
+        const viaFormSubmit = () =>
+          fetch(`https://formsubmit.co/ajax/${site.email}`, {
+            method: "POST",
+            keepalive: true,
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ _subject: `New quote request: ${payload.service} (${payload.name})`, _template: "table", _captcha: "false", Name: payload.name, Phone: payload.phone, Service: payload.service, Project: payload.details || "-", Language: lang === "ar" ? "Arabic" : "English", Page: payload.page }),
+          }).catch(() => {});
+        fetch("/api/quote", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+          .then((r) => { if (!r.ok) viaFormSubmit(); })
+          .catch(viaFormSubmit);
         setSent(true);
         form.reset();
       }}
