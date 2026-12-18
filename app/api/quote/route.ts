@@ -34,11 +34,13 @@ export async function POST(req: Request) {
   const viaFormSubmit = async () => {
     const r = await fetch(`https://formsubmit.co/ajax/${site.email}`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      headers: { "Content-Type": "application/json", Accept: "application/json", Origin: "https://signlabadvertising.ae", Referer: page || "https://signlabadvertising.ae/" },
       body: JSON.stringify({ _subject: `New quote request: ${service} (${name})`, _template: "table", _captcha: "false", Name: name, Phone: phone, Service: service, Project: details, Language: lang === "ar" ? "Arabic" : "English", Page: page }),
       signal: AbortSignal.timeout(20000),
     });
-    return r.ok;
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || String((j as { success?: unknown }).success) !== "true") console.error("FormSubmit said", r.status, JSON.stringify(j));
+    return r.ok && String((j as { success?: unknown }).success) === "true";
   };
   if (!user || !pass) {
     const ok = await viaFormSubmit().catch(() => false);
