@@ -352,21 +352,11 @@ export function QuoteForm({ dark = false, lang = "en", idp = "q", options }: { d
         const msg = [t.hello, `${t.lName}: ${d.get("name")}`, `${t.lPhone}: ${d.get("phone")}`, `${t.lService}: ${d.get("service")}`, d.get("details") ? `${t.lProject}: ${d.get("details")}` : ""].filter(Boolean).join("\n");
         // WhatsApp first (browsers only allow a new tab straight from the click), then the email copy.
         window.open(wa(msg), "_blank", "noopener");
-        fetch(`https://formsubmit.co/ajax/${site.email}`, {
+        fetch("/api/quote", {
           method: "POST",
           keepalive: true,
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            _subject: `New quote request from the website: ${d.get("service")}`,
-            _template: "table",
-            _captcha: "false",
-            Name: d.get("name"),
-            Phone: d.get("phone"),
-            Service: d.get("service"),
-            Project: d.get("details") || "-",
-            Language: lang === "ar" ? "Arabic" : "English",
-            Page: window.location.href,
-          }),
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: d.get("name"), phone: d.get("phone"), service: d.get("service"), details: d.get("details") || "", lang, page: window.location.href, _honey: d.get("_honey") || "" }),
         }).catch(() => {});
         setSent(true);
         form.reset();
