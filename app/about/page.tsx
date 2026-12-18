@@ -9,7 +9,7 @@ export const metadata: Metadata = meta("About", "Signlab Advertising is a full-s
 
 const glance: [string, string][] = [
   ["Company", "Signlab Advertising"],
-  ["What we do", "Signage, large format printing, vehicle and office branding, exhibition displays, corporate print and merchandise, packaging, uniforms, menus for outlets and creative design"],
+  ["What we do", "Signage, large format printing, vehicle and office branding, exhibition displays, corporate print and merchandise, packaging, uniforms, menus for outlets, creative design and digital solutions"],
   ["Based in", "Al Dhait, RAK, UAE"],
   ["Serving", "Ras Al Khaimah and across the UAE"],
   ["Phone & WhatsApp", site.phone],

@@ -10,7 +10,7 @@ export function GET() {
   const lines = [
     `# ${site.name}`,
     "",
-    "> Signage, printing and branding company based in Al Dhait, Ras Al Khaimah (RAK), United Arab Emirates. Signlab designs, prints, fabricates and installs shop signs, signage letters, LED screens, ACP cladding, neon signs, banners, vehicle wraps, exhibition stands, corporate print, packaging, uniforms and menus for businesses across the UAE.",
+    "> Signage, printing and branding company based in Al Dhait, Ras Al Khaimah (RAK), United Arab Emirates. Signlab designs, prints, fabricates and installs shop signs, signage letters, LED screens, ACP cladding, neon signs, banners, vehicle wraps, exhibition stands, corporate print, packaging, uniforms and menus, plus websites, social media and Google Business Profile setup, for businesses across the UAE.",
     "",
     "## Contact",
     `- Website: ${SITE_URL}`,

@@ -4,12 +4,12 @@ import { ArrowUp } from "@/components/client";
 import { Cta, PageHead, ServiceCard, Steps } from "@/components/ui";
 import { services, wa } from "@/lib/site";
 
-export const metadata: Metadata = meta("Services", "Signage, large format printing, vehicle and office branding, exhibitions, corporate print and merchandise, packaging, uniforms, menus and creative design, from Signlab in Ras Al Khaimah.", "/services");
+export const metadata: Metadata = meta("Services", "Signage, large format printing, vehicle and office branding, exhibitions, corporate print and merchandise, packaging, uniforms, menus, creative design and digital solutions, from Signlab in Ras Al Khaimah.", "/services");
 
 export default function Services() {
   return (
     <main>
-      <PageHead label="Services" title="Nine ways to be seen." intro="Signlab covers the whole journey: creative design, printing, fabrication and installation. Choose a category to see everything we produce." crumb={[{ href: "/services", name: "Services" }]}>
+      <PageHead label="Services" title="Ten ways to be seen." intro="Signlab covers the whole journey: creative design, printing, fabrication and installation. Choose a category to see everything we produce." crumb={[{ href: "/services", name: "Services" }]}>
         <p className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[14px] font-bold"><span className="text-red">{services.length}</span> services</p>
       </PageHead>
       <section className="wrap py-20 md:py-28">

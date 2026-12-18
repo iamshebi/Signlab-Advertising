@@ -13,6 +13,7 @@ export const serviceImg: Record<string, string> = {
   uniforms: "p4",
   "menus-for-outlets": "m3",
   "creative-design-branding": "p6",
+  "digital-solutions": "p7",
 };
 
 /** Three gallery photos per service page. */
@@ -26,6 +27,7 @@ export const serviceGallery: Record<string, string[]> = {
   uniforms: ["p5", "p19", "p8"],
   "menus-for-outlets": ["m1", "m2", "m4"],
   "creative-design-branding": ["p1", "p2", "p12"],
+  "digital-solutions": ["p9", "p1", "p14"],
 };
 
 export type WorkItem = { p: string; title: string; cat: string };

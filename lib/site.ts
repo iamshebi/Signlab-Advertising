@@ -212,6 +212,26 @@ export const services: Service[] = [
       { q: "Can you redesign my existing sign or print?", a: "Yes. Send us a photo of what you have now and we will suggest a refreshed design that keeps what customers already recognise." },
     ],
   },
+  {
+    slug: "digital-solutions",
+    title: "Digital Solutions",
+    short: "Websites, social media and Google listings that bring customers to your door.",
+    intro: "Customers search online before they visit. We build your website, set up your Google and social media profiles and create content, so your business looks as good online as it does on the street.",
+    items: [
+      { name: "Website Design & Development", text: "Fast, mobile-friendly websites in English and Arabic, with WhatsApp and enquiry forms built in." },
+      { name: "Social Media Management", text: "Instagram, Facebook and TikTok posts, stories and reels planned and designed in your brand style." },
+      { name: "Google Business Profile Setup", text: "Your business set up on Google Maps with photos, services, hours and posts, so local customers find you." },
+      { name: "SEO & Local Search", text: "Website and listing improvements that help you appear when people search for your services nearby." },
+      { name: "Online Advertising", text: "Google and Meta ad campaigns set up and designed to reach customers in your area." },
+      { name: "Digital Content & Reels", text: "Product photos, short videos and reels for your website and social media." },
+      { name: "WhatsApp Business Setup", text: "Business profile, catalogue and quick replies set up so customers can order and enquire easily." },
+      { name: "QR Codes & Digital Business Cards", text: "QR codes for menus, reviews and payments, and digital cards that share your contact details in one tap." },
+    ],
+    faq: [
+      { q: "Can you build a website and also make our signage and print?", a: "Yes. Because we design your website, social media and printed materials together, your brand looks the same online, on your shopfront and on your vehicles." },
+      { q: "Can you set up our business on Google Maps?", a: "Yes. We set up or improve your Google Business Profile with the right category, photos, services and hours, and show you how to collect customer reviews." },
+    ],
+  },
 ];
 
 export const ofSlug = (slug: string) => services.find((s) => s.slug === slug)!;

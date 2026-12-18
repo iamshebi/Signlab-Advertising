@@ -26,7 +26,7 @@ export default function ArHome() {
 
       <section id="services" className="wrap scroll-mt-24 py-16 md:py-24">
         <p className="tag">خدماتنا</p>
-        <h2 className="mt-4 text-[clamp(32px,3.6vw,52px)] font-bold leading-[1.3]">تسع طرق لتكون مرئياً.</h2>
+        <h2 className="mt-4 text-[clamp(32px,3.6vw,52px)] font-bold leading-[1.3]">عشر طرق لتكون مرئياً.</h2>
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {arServices.map((s, i) => (
             <li key={s.slug}>
