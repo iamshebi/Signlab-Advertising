@@ -93,7 +93,7 @@ export const services: Service[] = [
   {
     slug: "exhibition-displays",
     title: "Exhibition & Displays",
-    short: "Stands, graphics and promotional displays built to stop people walking past.",
+    short: "Exhibition stands, graphics, Google review QR stands and acrylic displays built to get noticed.",
     intro: "Exhibitions are won in seconds. We produce stands, backdrops and display pieces that draw people in and make your brand easy to remember.",
     items: [
       { name: "Exhibition Stands", text: "Custom and modular stands, produced and installed for the show." },
@@ -101,11 +101,16 @@ export const services: Service[] = [
       { name: "Exhibition Tents", text: "Branded pop-up tents and canopies for outdoor events, promotions and activations." },
       { name: "LED Display Screens", text: "Digital screens for stands, events and showrooms that show your videos and offers." },
       { name: "Promotional Displays", text: "Point-of-sale units and displays for launches and retail." },
-      { name: "Acrylic QR Stands", text: "Menu holders, QR and review stands, brochure holders and more." },
+      { name: "Google Review QR Stands", text: "Acrylic stands with your QR code (and NFC tap if needed) that open your Google review page, for counters, receptions and tables." },
+      { name: "QR Stands for Payment, Wi-Fi & Social Media", text: "Counter stands for payment links, Wi-Fi access, Instagram, WhatsApp and website QR codes." },
+      { name: "Acrylic Brochure & Flyer Holders", text: "Wall and counter holders for brochures, flyers and price lists." },
+      { name: "Acrylic Menu & Price Stands", text: "Table and counter stands for menus, offers, price tags and product cards." },
+      { name: "Acrylic Display Stands & Risers", text: "Product risers, shelf talkers and display blocks for shops, salons and showrooms." },
       { name: "Table Flags", text: "Desk flags and stands for offices, meetings and ceremonies." },
     ],
     faq: [
       { q: "Can you produce exhibition stands for shows anywhere in the UAE?", a: "Yes. Share the venue, stand size and show dates and we will plan the design, production and installation around your schedule." },
+      { q: "Can you make a Google review QR stand for my shop?", a: "Yes. We print your Google review link as a QR code on an acrylic stand in your brand colours, and can add an NFC chip so customers can also tap their phone to leave a review." },
       { q: "Do you make portable displays for small events?", a: "Yes. Roll-up banners, X-banners, table flags, acrylic stands and printed backdrops are quick to set up and easy to reuse." },
     ],
   },
