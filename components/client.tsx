@@ -584,3 +584,19 @@ export function HtmlLang({ lang }: { lang: string }) {
   }, [lang]);
   return null;
 }
+
+
+/** Silent looping brand reel: no controls, no sound. Paused for visitors who ask their device for less motion. */
+export function BrandReel({ className = "" }: { className?: string }) {
+  const v = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const el = v.current; if (!el) return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const apply = () => { if (mq.matches) el.pause(); else el.play().catch(() => {}); };
+    apply(); mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, []);
+  return (
+    <video ref={v} className={className} src="/video/brand-reel.mp4" poster="/video/brand-reel-poster.jpg" autoPlay muted loop playsInline preload="metadata" disablePictureInPicture disableRemotePlayback aria-hidden="true" tabIndex={-1} />
+  );
+}

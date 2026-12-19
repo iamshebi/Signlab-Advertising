@@ -147,7 +147,7 @@ export function Industries() {
 }
 
 export function WhyPanel() {
-  const pics = ["p18", "p16", "p14", "p15"];
+  const pics = ["chickees", "signlab-brochure", "uaqu-rollup", "battot-menu"];
   return (
     <section className="p-2.5 md:p-4">
       <div className="relative overflow-hidden rounded-[18px] bg-ink px-5 py-20 text-white md:rounded-[24px] md:px-12 md:py-28">

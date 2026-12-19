@@ -4,13 +4,13 @@ export const ph = (name: string) => `/img/${name}.jpg`;
 
 /** Main photo per service. */
 export const serviceImg: Record<string, string> = {
-  signage: "p18",
-  "large-format-printing": "p16",
-  "vehicle-office-branding": "p15",
-  "exhibition-displays": "p14",
-  "corporate-print-merchandise": "p22",
-  packaging: "p17",
-  uniforms: "p4",
+  signage: "chickees",
+  "large-format-printing": "grille-rollup",
+  "vehicle-office-branding": "p5",
+  "exhibition-displays": "uaqu-rollup",
+  "corporate-print-merchandise": "amer-card",
+  packaging: "p3",
+  uniforms: "uniform-cap-shirt",
   "menus-for-outlets": "m3",
   "creative-design-branding": "p6",
   "digital-solutions": "p7",
@@ -18,41 +18,46 @@ export const serviceImg: Record<string, string> = {
 
 /** Three gallery photos per service page. */
 export const serviceGallery: Record<string, string[]> = {
-  signage: ["p15", "p14", "p6"],
-  "large-format-printing": ["p14", "p15", "p17"],
-  "vehicle-office-branding": ["p18", "p14", "p5"],
-  "exhibition-displays": ["p6", "p16", "p8"],
-  "corporate-print-merchandise": ["f1", "b1", "p16"],
-  packaging: ["p19", "p3", "p0"],
-  uniforms: ["p5", "p19", "p8"],
-  "menus-for-outlets": ["m1", "m2", "m4"],
-  "creative-design-branding": ["p1", "p2", "p12"],
-  "digital-solutions": ["p9", "p1", "p14"],
+  signage: ["shurafa", "p6", "p5"],
+  "large-format-printing": ["uaqu-rollup", "shurafa", "chickees"],
+  "vehicle-office-branding": ["p6", "letterhead", "p2"],
+  "exhibition-displays": ["grille-rollup", "shurafa", "p6"],
+  "corporate-print-merchandise": ["signlab-brochure", "id-cards", "letterhead"],
+  packaging: ["p0", "b1", "p2"],
+  uniforms: ["p4", "uniform-cap-shirt", "id-cards"],
+  "menus-for-outlets": ["battot-menu", "m1", "battot-kids"],
+  "creative-design-branding": ["p1", "letterhead", "battot-cover"],
+  "digital-solutions": ["social-post", "p9", "p1"],
 };
 
 export type WorkItem = { p: string; title: string; cat: string };
 /** Library / Work gallery. Categories follow the content document. */
 export const workItems: WorkItem[] = [
-  { p: "p18", title: "Signlab shopfront", cat: "Signage" },
-  { p: "p15", title: "Illuminated shop signage", cat: "Signage" },
-  { p: "p14", title: "LED screens", cat: "Signage" },
-  { p: "p6", title: "Logo plaque", cat: "Branding" },
-  { p: "p16", title: "Flyers & brochures", cat: "Print" },
-  { p: "p22", title: "Business cards", cat: "Print" },
-  { p: "p0", title: "Stationery", cat: "Print" },
-  { p: "p17", title: "Branded packaging", cat: "Packaging" },
-  { p: "p3", title: "Branded cups", cat: "Packaging" },
-  { p: "p19", title: "Branded coffee cup", cat: "Merchandise" },
-  { p: "p4", title: "Branded hoodie", cat: "Uniforms" },
-  { p: "m3", title: "Al Ghancha menu, Ras Al Khaimah", cat: "Menus" },
-  { p: "m2", title: "Tri-fold restaurant menus", cat: "Menus" },
-  { p: "m4", title: "Bilingual menu design", cat: "Menus" },
+  { p: "chickees", title: "Chickees Restaurant shopfront design", cat: "Signage" },
+  { p: "shurafa", title: "Al Shurafa Bakery wall display", cat: "Signage" },
+  { p: "grille-rollup", title: "Grille House Eid roll-up", cat: "Exhibition" },
+  { p: "uaqu-rollup", title: "Umm Al Quwain University roll-up", cat: "Exhibition" },
+  { p: "amer-card", title: "Amer gold membership PVC card", cat: "Print" },
+  { p: "signlab-brochure", title: "Company profile brochure", cat: "Print" },
+  { p: "id-cards", title: "ID cards and lanyards", cat: "Print" },
+  { p: "letterhead", title: "Letterhead", cat: "Print" },
   { p: "f1", title: "Company flyers", cat: "Print" },
   { p: "b1", title: "Lanyards, ID cards and brochures", cat: "Print" },
-  { p: "p13", title: "Restaurant menu", cat: "Menus" },
-  { p: "p12", title: "Kids menu design", cat: "Menus" },
-  { p: "p11", title: "Arabic menu design", cat: "Menus" },
+  { p: "p0", title: "Stationery", cat: "Print" },
+  { p: "battot-menu", title: "Battot Cafe menu", cat: "Menus" },
+  { p: "battot-cover", title: "Battot Cafe menu cover and pages", cat: "Menus" },
+  { p: "battot-kids", title: "Kids menu design", cat: "Menus" },
+  { p: "battot-spread", title: "Battot Cafe drinks menu", cat: "Menus" },
+  { p: "m3", title: "Al Ghancha menu, Ras Al Khaimah", cat: "Menus" },
+  { p: "m2", title: "Tri-fold restaurant menus", cat: "Menus" },
+  { p: "m1", title: "Bilingual menu design", cat: "Menus" },
+  { p: "m4", title: "Arabic menu design", cat: "Menus" },
+  { p: "p3", title: "Branded cups", cat: "Packaging" },
+  { p: "uniform-cap-shirt", title: "Battot Cafe staff uniform: cap and shirt", cat: "Uniforms" },
+  { p: "p4", title: "Branded hoodie", cat: "Uniforms" },
+  { p: "social-post", title: "Social media post design", cat: "Branding" },
   { p: "p5", title: "Brand identity", cat: "Branding" },
+  { p: "p6", title: "Logo plaque", cat: "Branding" },
   { p: "p1", title: "Logo mock-up", cat: "Branding" },
 ];
 const ALL_CATS = ["Signage", "Branding", "Print", "Exhibition", "Packaging", "Merchandise", "Uniforms", "Menus"];
@@ -60,4 +65,4 @@ const ALL_CATS = ["Signage", "Branding", "Print", "Exhibition", "Packaging", "Me
 export const workCats = ["All", ...ALL_CATS.filter((c) => workItems.some((w) => w.cat === c))];
 
 /** Home "Our library" row. */
-export const library = ["p18", "p15", "m3", "p17", "p4", "f1", "p14", "p16"];
+export const library = ["chickees", "shurafa", "battot-menu", "m3", "grille-rollup", "amer-card", "letterhead", "p4"];

@@ -24,8 +24,8 @@ export default function About() {
 
       <section className="wrap grid gap-12 py-20 md:grid-cols-[1fr_1fr] md:gap-16 md:py-28">
         <div className="grid grid-cols-2 gap-3.5">
-          <Pic p="p18" alt="Signlab shopfront" sizes="(min-width:768px) 24vw, 46vw" className="h-[300px] md:h-[460px]" />
-          <Pic p="p22" alt="Signlab business card" sizes="(min-width:768px) 24vw, 46vw" className="mt-10 h-[300px] md:h-[460px]" delay={0.1} />
+          <Pic p="letterhead" alt="Signlab letterhead" sizes="(min-width:768px) 24vw, 46vw" className="h-[300px] md:h-[460px]" />
+          <Pic p="id-cards" alt="Signlab ID cards and lanyards" sizes="(min-width:768px) 24vw, 46vw" className="mt-10 h-[300px] md:h-[460px]" delay={0.1} />
         </div>
         <div className="flex flex-col justify-center">
           <Tag className="rv">Who we are</Tag>

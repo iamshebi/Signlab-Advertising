@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUp, Faq, Nav, ServiceList } from "@/components/client";
+import { ArrowUp, BrandReel, Faq, Nav, ServiceList } from "@/components/client";
 import { Cta, Library, Lit, Makes, Steps, Strip, Tag, WhyPanel, Words, Industries } from "@/components/ui";
 import { generalFaq, QUOTE_MSG, wa } from "@/lib/site";
 import { ph } from "@/lib/photos";
@@ -12,7 +12,7 @@ export default function Home() {
       <section className="px-2.5 pt-2.5 md:px-4">
         <div className="relative flex min-h-[640px] flex-col overflow-hidden rounded-[18px] bg-ink text-white md:min-h-[800px] md:rounded-[24px]">
           <div data-parallax="0.18" className="absolute -inset-[60px]" aria-hidden="true"><div className="settle absolute inset-0">
-            <Image src={ph("p18")} alt="" fill priority sizes="100vw" className="object-cover opacity-55 blur-[10px] saturate-[1.1]" />
+            <Image src={ph("chickees")} alt="" fill priority sizes="100vw" className="object-cover opacity-55 blur-[10px] saturate-[1.1]" />
           </div></div>
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,10,10,.6),rgba(10,10,10,.15)_45%,rgba(10,10,10,.85))]" aria-hidden="true" />
           <div className="glow pointer-events-none absolute -inset-[10%] bg-[radial-gradient(45%_60%_at_100%_100%,rgba(237,28,36,.35),transparent_60%)]" aria-hidden="true" />
@@ -66,7 +66,7 @@ export default function Home() {
       {/* Brand statement */}
       <section className="wrap pb-20 md:pb-28">
         <div className="grid gap-4 md:grid-cols-[1fr_1.25fr]">
-          <div className="rvi relative min-h-[360px] overflow-hidden rounded-[16px] bg-soft md:min-h-[520px]"><div className="absolute inset-0"><Image src={ph("p15")} alt="Signlab shop signage" fill sizes="(min-width:768px) 42vw, 92vw" className="object-cover" /></div></div>
+          <div className="rvi relative min-h-[360px] overflow-hidden rounded-[16px] bg-soft md:min-h-[520px]"><div className="absolute inset-0 bg-ink"><BrandReel className="h-full w-full object-cover" /></div></div>
           <div className="flex flex-col justify-between gap-10 rounded-[16px] bg-soft p-7 md:p-12">
             <Tag className="rv">Creative Signs. Strong Brands.</Tag>
             <div>
