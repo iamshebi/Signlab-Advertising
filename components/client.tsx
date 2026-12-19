@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { LogoBase, LogoWord, MarkBase } from "./ui-logo";
-import { services, site, wa, generalFaq, QUOTE_MSG } from "@/lib/site";
+import { services, site, wa, generalFaq, QUOTE_MSG, LANGS, langLine } from "@/lib/site";
 import { ph, serviceImg, workCats, workItems } from "@/lib/photos";
 
 export const navLinks = [
@@ -320,7 +320,7 @@ const QF = {
     details: "Tell us about the project: sizes, quantity, location, deadline",
     send: "Send on WhatsApp", or: "or email",
     thanks: "Thank you. We have received your request by email, and WhatsApp opened with it too. Just press send there.",
-    hello: QUOTE_MSG, lName: "Name", lPhone: "Phone", lService: "Service", lProject: "Project",
+    hello: QUOTE_MSG, pref: "Preferred language for our reply", short: "Reply in", otherLang: "Which language?", lName: "Name", lPhone: "Phone", lService: "Service", lProject: "Project",
   },
   ar: {
     title: "اطلب عرض سعر",
@@ -329,13 +329,14 @@ const QF = {
     details: "أخبرنا عن المشروع: المقاسات والكمية والموقع والموعد",
     send: "أرسل عبر واتساب", or: "أو راسلنا على",
     thanks: "شكراً لك. وصلنا طلبك عبر البريد الإلكتروني، وفُتح واتساب بالطلب أيضاً. فقط اضغط إرسال هناك.",
-    hello: "مرحباً ساين لاب، أرغب في الحصول على عرض سعر.", lName: "الاسم", lPhone: "الهاتف", lService: "الخدمة", lProject: "المشروع",
+    hello: "مرحباً ساين لاب، أرغب في الحصول على عرض سعر.", pref: "اللغة المفضلة للرد", short: "الرد بـ", otherLang: "ما هي اللغة؟", lName: "الاسم", lPhone: "الهاتف", lService: "الخدمة", lProject: "المشروع",
   },
 };
 
 /** Quote form: opens WhatsApp with the request and emails a copy to info@ (FormSubmit). Used on Contact and in the closing section of every page. */
 export function QuoteForm({ dark = false, lang = "en", idp = "q", options }: { dark?: boolean; lang?: "en" | "ar"; idp?: string; options?: string[] }) {
   const [sent, setSent] = useState(false);
+  const [pl, setPl] = useState<string>(lang);
   const t = QF[lang];
   const opts = options ?? services.map((s) => s.title);
   const f = dark
@@ -349,23 +350,25 @@ export function QuoteForm({ dark = false, lang = "en", idp = "q", options }: { d
         const form = e.currentTarget;
         const d = new FormData(form);
         if (d.get("_honey")) return; // spam bots fill the hidden field
-        const msg = [t.hello, `${t.lName}: ${d.get("name")}`, `${t.lPhone}: ${d.get("phone")}`, `${t.lService}: ${d.get("service")}`, d.get("details") ? `${t.lProject}: ${d.get("details")}` : ""].filter(Boolean).join("\n");
+        const msg = [t.hello, `${t.lName}: ${d.get("name")}`, `${t.lPhone}: ${d.get("phone")}`, `${t.lService}: ${d.get("service")}`, d.get("details") ? `${t.lProject}: ${d.get("details")}` : "", langLine(pl, String(d.get("otherLang") || ""))].filter(Boolean).join("\n");
+        const prefLang = langLine(pl, String(d.get("otherLang") || "")).replace("Preferred language: ", "");
         // WhatsApp first (browsers only allow a new tab straight from the click), then the email copy.
         window.open(wa(msg), "_blank", "noopener");
-        const payload = { name: d.get("name"), phone: d.get("phone"), service: d.get("service"), details: d.get("details") || "", lang, page: window.location.href };
+        const payload = { name: d.get("name"), phone: d.get("phone"), service: d.get("service"), details: d.get("details") || "", lang: prefLang, page: window.location.href };
         // Email copy to info@: Signlab's Zoho mailbox first; if that is not set up or fails, FormSubmit from the browser.
         const viaFormSubmit = () =>
           fetch(`https://formsubmit.co/ajax/${site.email}`, {
             method: "POST",
             keepalive: true,
             headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({ _subject: `New quote request: ${payload.service} (${payload.name})`, _template: "table", _captcha: "false", Name: payload.name, Phone: payload.phone, Service: payload.service, Project: payload.details || "-", Language: lang === "ar" ? "Arabic" : "English", Page: payload.page }),
+            body: JSON.stringify({ _subject: `New quote request: ${payload.service} (${payload.name})`, _template: "table", _captcha: "false", Name: payload.name, Phone: payload.phone, Service: payload.service, Project: payload.details || "-", "Preferred language": prefLang, Page: payload.page }),
           }).catch(() => {});
         fetch("/api/quote", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
           .then((r) => { if (!r.ok) viaFormSubmit(); })
           .catch(viaFormSubmit);
         setSent(true);
         form.reset();
+        setPl(lang);
       }}
     >
       <h2 className={`font-bold tracking-[-0.02em] ${dark ? "text-[24px] md:text-[26px]" : "text-[28px]"}`}>{t.title}</h2>
@@ -379,6 +382,11 @@ export function QuoteForm({ dark = false, lang = "en", idp = "q", options }: { d
           <option value="" disabled>{t.need}</option>
           {opts.map((o) => <option key={o}>{o}</option>)}<option>{t.other}</option>
         </select>
+        <label className="sr-only" htmlFor={`${idp}5`}>{t.pref}</label>
+        <select id={`${idp}5`} name="prefLang" value={pl} onChange={(e) => setPl(e.target.value)} className={`${f} ${pl === "other" ? "" : "sm:col-span-2"}`}>
+          {LANGS.map((l) => <option key={l.id} value={l.id}>{t.short}: {l.id === "other" ? (lang === "ar" ? "لغة أخرى" : "Other language") : l.native}</option>)}
+        </select>
+        {pl === "other" && <><label className="sr-only" htmlFor={`${idp}6`}>{t.otherLang}</label><input id={`${idp}6`} name="otherLang" required placeholder={t.otherLang} className={f} /></>}
         <label className="sr-only" htmlFor={`${idp}4`}>{t.details}</label><textarea id={`${idp}4`} name="details" rows={3} placeholder={t.details} className={`${f} h-auto py-4 sm:col-span-2`} />
       </div>
       <button type="submit" className="btn b-red mt-5">{t.send} <ArrowUp /></button>
@@ -441,5 +449,84 @@ export function MakesGrid({ items }: { items: { name: string; label: string; slu
         document.body
       )}
     </div>
+  );
+}
+
+
+/**
+ * Language picker for every WhatsApp link on the site. A click on any wa.me link to Signlab
+ * first asks which language the customer wants replies in, then opens WhatsApp with
+ * "Preferred language: ..." added to the message, so staff know from the first message.
+ */
+export function WaLangPicker() {
+  const [pending, setPending] = useState<string | null>(null);
+  const [other, setOther] = useState(false);
+  const [otherText, setOtherText] = useState("");
+  const first = useRef<HTMLButtonElement>(null);
+  const num = site.whatsapp.replace("https://wa.me/", "");
+
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const a = (e.target as HTMLElement | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!a || a.dataset.nolang !== undefined) return;
+      let u: URL;
+      try { u = new URL(a.href); } catch { return; }
+      if (!/(^|\.)wa\.me$/.test(u.hostname) || !u.pathname.includes(num)) return;
+      e.preventDefault();
+      setOther(false); setOtherText("");
+      setPending(u.searchParams.get("text") ?? QUOTE_MSG);
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, [num]);
+
+  useEffect(() => {
+    if (pending === null) return;
+    first.current?.focus();
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setPending(null); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [pending]);
+
+  if (pending === null) return null;
+  const go = (id: string, txt = "") => {
+    const url = wa(`${pending}\n${langLine(id, txt)}`);
+    setPending(null);
+    const w = window.open(url, "_blank", "noopener");
+    if (!w) window.location.href = url;
+  };
+  const btn = "flex h-[52px] w-full items-center justify-between rounded-[12px] border border-line bg-white px-5 text-[16px] font-semibold transition-colors hover:border-ink hover:bg-ink hover:text-white focus-visible:border-red";
+  return createPortal(
+    <div className="fixed inset-0 z-[90] flex items-end justify-center bg-black/55 p-3 backdrop-blur-[2px] sm:items-center" onClick={() => setPending(null)}>
+      <div role="dialog" aria-modal="true" aria-labelledby="wl-t" className="w-full max-w-[420px] rounded-[18px] bg-soft p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p id="wl-t" className="text-[20px] font-bold tracking-[-0.02em]">Which language should we reply in?</p>
+            <p className="mt-1 text-left text-[15px] text-ink/60" dir="rtl" lang="ar">بأي لغة تفضل أن نرد عليك؟</p>
+          </div>
+          <button onClick={() => setPending(null)} aria-label="Close" className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line text-[18px]">×</button>
+        </div>
+        <div className="mt-5 grid gap-2.5">
+          {LANGS.filter((l) => l.id !== "other").map((l, i) => (
+            <button key={l.id} ref={i === 0 ? first : undefined} onClick={() => go(l.id)} className={btn}>
+              <span lang={l.id === "hi" ? "hi" : l.id}>{l.native}</span>
+              {l.native !== l.label && <span className="text-[13px] font-medium opacity-55">{l.label}</span>}
+            </button>
+          ))}
+          {!other ? (
+            <button onClick={() => setOther(true)} className={btn}><span>Other language</span><span className="text-[13px] font-medium opacity-55">لغة أخرى</span></button>
+          ) : (
+            <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (otherText.trim()) go("other", otherText); }}>
+              <label htmlFor="wl-o" className="sr-only">Which language?</label>
+              <input id="wl-o" autoFocus required value={otherText} onChange={(e) => setOtherText(e.target.value.slice(0, 40))} placeholder="e.g. Tamil, Tagalog, Urdu" className="h-[52px] min-w-0 flex-1 rounded-[12px] border border-line bg-white px-4 text-[15px] outline-none focus:border-red" />
+              <button type="submit" className="btn b-red !h-[52px] shrink-0">Go</button>
+            </form>
+          )}
+        </div>
+        <p className="mt-4 text-[13px] text-ink/50">WhatsApp opens with your choice added to the message.</p>
+      </div>
+    </div>,
+    document.body
   );
 }

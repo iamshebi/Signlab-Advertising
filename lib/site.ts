@@ -19,6 +19,20 @@ export const site = {
 export const wa = (text: string) => `${site.whatsapp}?text=${encodeURIComponent(text)}`;
 export const QUOTE_MSG = "Hello Signlab, I would like a quote.";
 
+/** Languages Signlab staff reply in. "other" lets the customer name any language (staff translate). */
+export const LANGS = [
+  { id: "en", label: "English", native: "English" },
+  { id: "ar", label: "Arabic", native: "العربية" },
+  { id: "hi", label: "Hindi / Urdu", native: "हिंदी / اردو" },
+  { id: "ml", label: "Malayalam", native: "മലയാളം" },
+  { id: "other", label: "Other language", native: "Other / أخرى" },
+] as const;
+export const langLine = (id: string, other = "") => {
+  const l = LANGS.find((x) => x.id === id) ?? LANGS[0];
+  if (l.id === "other") return `Preferred language: ${other.trim() || "Other"}`;
+  return `Preferred language: ${l.label}${l.native !== l.label ? ` (${l.native})` : ""}`;
+};
+
 export type QA = { q: string; a: string };
 export type Item = { name: string; text: string };
 export type Service = {

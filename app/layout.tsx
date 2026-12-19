@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/urbanist";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
-import { Intro, Motion } from "@/components/client";
+import { Intro, Motion, WaLangPicker } from "@/components/client";
 import { Fab, Footer } from "@/components/ui";
 
 import { SITE_URL as URL_ } from "@/lib/url";
@@ -39,6 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <Footer />
         <Fab />
+        <WaLangPicker />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessLd) }} />
         <Analytics />
       </body>
