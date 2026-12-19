@@ -29,7 +29,7 @@ export default function ArContact() {
         {cards.map(([k, v, h, ltr]) => (
           <div key={k} className="border-t border-line py-[22px]">
             <p className="text-[13px] font-bold text-ink/45">{k}</p>
-            <a href={h} target={h.startsWith("http") ? "_blank" : undefined} rel="noreferrer" dir={ltr ? "ltr" : undefined} className="mt-1 block break-all text-[22px] font-semibold hover:text-red">{v}</a>
+            <a href={h} target={h.startsWith("http") ? "_blank" : undefined} rel="noreferrer" dir={ltr ? "ltr" : undefined} className="mt-1 block [overflow-wrap:anywhere] text-[22px] font-semibold hover:text-red">{v}</a>
           </div>
         ))}
         </div>

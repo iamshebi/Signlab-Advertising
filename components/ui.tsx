@@ -218,7 +218,7 @@ export function Cta() {
             {[["Email", site.email, `mailto:${site.email}`], ["Instagram", site.instagramHandle, site.instagram], ["Visit", site.address, site.maps], ["Phone & WhatsApp", site.phone, site.phoneHref]].map(([k, v, h], i) => (
               <div key={k} className="rv border-t border-white/20 pt-3.5" style={{ ["--rd" as string]: `${i * 0.06}s` }}>
                 <dt className="text-[13px] text-white/50">{k}</dt>
-                <dd className="mt-1"><a href={h} target={h.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="break-all font-semibold transition-colors hover:text-red">{v}</a></dd>
+                <dd className="mt-1"><a href={h} target={h.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="[overflow-wrap:anywhere] font-semibold transition-colors hover:text-red">{v}</a></dd>
               </div>
             ))}
           </dl>
@@ -256,7 +256,7 @@ export function Footer() {
           <ul className="space-y-2">
             <li><a href={site.maps} target="_blank" rel="noreferrer" className={col}>{site.address}</a></li>
             <li><a href={site.phoneHref} className={col}>{site.phone}</a></li>
-            <li><a href={`mailto:${site.email}`} className={`${col} break-all`}>{site.email}</a></li>
+            <li><a href={`mailto:${site.email}`} className={`${col} [overflow-wrap:anywhere]`}>{site.email}</a></li>
             <li><a href={site.instagram} target="_blank" rel="noreferrer" className={col}>Instagram {site.instagramHandle}</a></li>
             <li><a href={site.reviews} target="_blank" rel="noreferrer" className={`${col} font-semibold !text-red`}>Review us on Google</a></li>
           </ul>

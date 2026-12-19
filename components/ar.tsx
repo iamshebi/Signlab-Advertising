@@ -27,7 +27,7 @@ export function ArHead({ label, title, intro, crumb, en, children }: { label: st
         <div className="relative">
           <div className="wrap flex h-[84px] items-center justify-between gap-6">
             <Link href="/ar" aria-label="ساين لاب للإعلان"><LogoBase className="h-[42px] w-auto" word="#ffffff" /></Link>
-            <nav className="hidden items-center gap-7 md:flex" aria-label="القائمة">
+            <nav className="hidden items-center gap-7 lg:flex" aria-label="القائمة">
               {links.map((l) => <Link key={l.href} href={l.href} className="text-[15px] opacity-80 hover:opacity-100">{l.label}</Link>)}
             </nav>
             <div className="flex items-center gap-2.5">
@@ -76,7 +76,7 @@ export function ArCta() {
             {rows.map(([k, v, h]) => (
               <div key={k} className="border-t border-white/20 pt-3.5">
                 <dt className="text-[13px] text-white/50">{k}</dt>
-                <dd className="mt-1"><a href={h} target={h.startsWith("http") ? "_blank" : undefined} rel="noreferrer" dir={k === "العنوان" ? undefined : "ltr"} className="break-all font-semibold hover:text-red">{v}</a></dd>
+                <dd className="mt-1"><a href={h} target={h.startsWith("http") ? "_blank" : undefined} rel="noreferrer" dir={k === "العنوان" ? undefined : "ltr"} className="[overflow-wrap:anywhere] font-semibold hover:text-red">{v}</a></dd>
               </div>
             ))}
           </dl>
