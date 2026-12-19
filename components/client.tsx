@@ -165,6 +165,7 @@ export function Nav() {
       </nav>
       <div className="flex items-center gap-2.5">
         <a href={wa(QUOTE_MSG)} target="_blank" rel="noreferrer" className="btn b-w hidden !h-[42px] sm:inline-flex">Get a quote <ArrowUp /></a>
+        <Link href="/ar" hrefLang="ar" lang="ar" className="grid h-11 place-items-center rounded-full border border-white/25 px-4 text-[15px] font-semibold md:hidden">العربية</Link>
         <button onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"} className="relative grid h-11 w-11 place-items-center rounded-full border border-white/25 md:hidden">
           <span className={`absolute h-[2px] w-5 bg-white transition duration-500 ${open ? "rotate-45" : "-translate-y-[4px]"}`} />
           <span className={`absolute h-[2px] w-5 bg-white transition duration-500 ${open ? "-rotate-45" : "translate-y-[4px]"}`} />
@@ -528,5 +529,45 @@ export function WaLangPicker() {
       </div>
     </div>,
     document.body
+  );
+}
+
+
+/** Phone menu for the Arabic pages: button plus a full-screen list of links. */
+export function ArMenu({ links }: { links: { href: string; label: string }[] }) {
+  const [open, setOpen] = useState(false);
+  const path = usePathname();
+  useEffect(() => setOpen(false), [path]);
+  useEffect(() => {
+    document.documentElement.style.overflow = open ? "hidden" : "";
+    if (open) lenis?.stop(); else lenis?.start();
+    if (!open) return;
+    const k = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("keydown", k);
+    return () => document.removeEventListener("keydown", k);
+  }, [open]);
+  return (
+    <>
+      <button onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? "إغلاق القائمة" : "فتح القائمة"} className="relative z-[60] grid h-11 w-11 place-items-center rounded-full border border-white/25 md:hidden">
+        <span className={`absolute h-[2px] w-5 bg-white transition duration-500 ${open ? "rotate-45" : "-translate-y-[4px]"}`} />
+        <span className={`absolute h-[2px] w-5 bg-white transition duration-500 ${open ? "-rotate-45" : "translate-y-[4px]"}`} />
+      </button>
+      {typeof document !== "undefined" && createPortal(
+        <div dir="rtl" lang="ar" className={`fixed inset-0 z-50 flex flex-col bg-ink px-6 pb-8 pt-24 text-white transition-[clip-path] duration-700 [transition-timing-function:var(--ease-out)] md:hidden ${open ? "[clip-path:inset(0_0_0_0)]" : "pointer-events-none [clip-path:inset(0_0_100%_0)]"}`} aria-hidden={!open}>
+          <nav className="flex flex-1 flex-col justify-center gap-2" aria-label="القائمة">
+            {links.map((l, i) => (
+              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1} className="flex items-baseline gap-4 py-1.5 text-[9vw] font-bold" style={{ transition: `opacity .6s ${0.1 + i * 0.05}s, transform .6s ${0.1 + i * 0.05}s`, opacity: open ? 1 : 0, transform: open ? "none" : "translateY(20px)" }}>
+                <span className="text-[13px] font-semibold text-red">0{i + 1}</span>{l.label}
+              </Link>
+            ))}
+          </nav>
+          <div className="grid grid-cols-2 gap-3 border-t border-white/10 pt-7 text-[15px] text-white/70">
+            <a href={site.phoneHref} dir="ltr" className="text-right" tabIndex={open ? 0 : -1}>{site.phone}</a>
+            <a href={site.whatsapp} target="_blank" rel="noreferrer" tabIndex={open ? 0 : -1}>واتساب</a>
+          </div>
+        </div>,
+        document.body
+      )}
+    </>
   );
 }

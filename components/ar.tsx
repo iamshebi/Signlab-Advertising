@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { LogoBase, MarkBase } from "./ui-logo";
 import { Tag } from "./ui";
-import { QuoteForm } from "./client";
+import { ArMenu, QuoteForm } from "./client";
 import { site, wa } from "@/lib/site";
 import { arServices, arSite } from "@/lib/site-ar";
 import { SITE_URL } from "@/lib/url";
@@ -31,15 +31,16 @@ export function ArHead({ label, title, intro, crumb, en, children }: { label: st
               {links.map((l) => <Link key={l.href} href={l.href} className="text-[15px] opacity-80 hover:opacity-100">{l.label}</Link>)}
             </nav>
             <div className="flex items-center gap-2.5">
-              <Link href={en} hrefLang="en" className="text-[14px] font-semibold opacity-80 hover:opacity-100" lang="en">English</Link>
+              <Link href={en} hrefLang="en" lang="en" className="grid h-11 place-items-center rounded-full border border-white/25 px-4 text-[14px] font-semibold transition-colors hover:bg-white hover:text-ink md:h-10">English</Link>
               <a href={wa(arSite.quoteMsg)} target="_blank" rel="noreferrer" className="btn b-w hidden !h-10 sm:inline-flex">اطلب عرض سعر</a>
+              <ArMenu links={links} />
             </div>
           </div>
           <div className="wrap pb-16 pt-8 md:pb-20 md:pt-12">
-            <nav aria-label="مسار التنقل" className="text-[13px] text-white/60">
+            {crumb.length > 0 && <nav aria-label="مسار التنقل" className="mb-7 text-[13px] text-white/60">
               {all.map((c, i) => <span key={c.href}>{i > 0 && " / "}<Link href={c.href} className="hover:text-white">{c.name}</Link></span>)}
-            </nav>
-            <Tag className="mt-7 text-white/85">{label}</Tag>
+            </nav>}
+            <Tag className="text-white/85">{label}</Tag>
             <h1 className="mt-5 max-w-[20ch] text-[clamp(38px,4.6vw,68px)] font-bold leading-[1.25]">{title}</h1>
             {intro && <p className="mt-5 max-w-[60ch] text-[17px] leading-[1.8] text-white/70 md:text-[19px]">{intro}</p>}
             {children && <div className="mt-8">{children}</div>}

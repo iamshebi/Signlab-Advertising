@@ -108,7 +108,8 @@ html:not(.intro-on) .intro { display: none; }
 @keyframes curtain { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); } }
 
 /* Page enter (template.tsx) */
-.page-in { animation: pagein 1s var(--ease-out) .15s both; }
+.page-in { animation: pagein 1s var(--ease-out) .15s backwards; }
+/* "backwards", not "both": a transform left on .page-in would make it the box that fixed elements (sticky header, phone menu) are placed in. */
 @keyframes pagein { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 :focus-visible { outline: 2px solid var(--color-red); outline-offset: 3px; }

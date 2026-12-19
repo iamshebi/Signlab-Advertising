@@ -58,11 +58,11 @@ export function PageHead({ label, title, intro, crumb, children }: { label: stri
         <div className="relative">
           <Nav />
           <div className="wrap pb-16 pt-10 md:pb-20 md:pt-14">
-            <nav aria-label="Breadcrumb" className="rise text-[13px] text-white/60">
+            {crumb.length > 0 && <nav aria-label="Breadcrumb" className="rise mb-7 text-[13px] text-white/60">
               <Link href="/" className="hover:text-white">Home</Link>
               {crumb.map((c) => <span key={c.href} className="contents"> / <Link href={c.href} className="hover:text-white">{c.name}</Link></span>)}
-            </nav>
-            <Tag className="rise mt-7 text-white/85">{label}</Tag>
+            </nav>}
+            <Tag className="rise text-white/85">{label}</Tag>
             <h1 className="h1 rise mt-5 max-w-[18ch] text-[clamp(44px,5.3vw,78px)]" style={{ ["--d" as string]: ".08s" }}>{title}</h1>
             {intro && <p className="rise mt-5 max-w-[58ch] text-[17px] text-white/70 md:text-[19px]" style={{ ["--d" as string]: ".16s" }}>{intro}</p>}
             {children && <div className="rise mt-8" style={{ ["--d" as string]: ".24s" }}>{children}</div>}
