@@ -7,6 +7,7 @@ import { wa } from "@/lib/site";
 import { arServices } from "@/lib/site-ar";
 import { arGuides } from "@/lib/guides-ar";
 import { SITE_URL } from "@/lib/url";
+import { rakPages } from "@/lib/rak";
 
 export function generateStaticParams() {
   return arServices.map((s) => ({ slug: s.slug }));
@@ -65,6 +66,16 @@ export default async function ArService({ params }: { params: Promise<{ slug: st
           ))}
         </div>
       </section>
+      {rakPages.some((r) => r.service === s.slug) && (
+        <section className="wrap pb-16 md:pb-24">
+          <h2 className="text-[clamp(28px,3.2vw,44px)] font-bold leading-[1.3]">في رأس الخيمة</h2>
+          <ul className="mt-6 grid gap-4 md:grid-cols-3">
+            {rakPages.filter((r) => r.service === s.slug).map((r) => (
+              <li key={r.slug}><Link href={`/ar/ras-al-khaimah/${r.slug}`} className="group block h-full rounded-[18px] border border-line p-6 hover:border-ink"><span className="block text-[20px] font-semibold group-hover:text-red">{r.ar.short}</span><span className="mt-2 block text-[15px] leading-[1.8] text-ink/65">{r.ar.intro}</span></Link></li>
+            ))}
+          </ul>
+        </section>
+      )}
       {arGuides.some((g) => g.service === s.slug) && (
         <section className="wrap pb-16 md:pb-24">
           <h2 className="text-[clamp(28px,3.2vw,44px)] font-bold leading-[1.3]">أدلة مفيدة</h2>

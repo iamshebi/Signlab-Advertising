@@ -2,6 +2,8 @@ import { areas, generalFaq, services, site } from "@/lib/site";
 import { SITE_URL } from "@/lib/url";
 import { industries } from "@/lib/site";
 import { guides } from "@/lib/guides";
+import { rakPages } from "@/lib/rak";
+import { posts } from "@/lib/news";
 
 export const dynamic = "force-static";
 
@@ -37,6 +39,12 @@ export function GET() {
     "",
     "## Frequently asked questions",
     ...generalFaq.map((f) => `- ${f.q} ${f.a}`),
+    "",
+    "## Services in Ras Al Khaimah",
+    ...rakPages.map((r) => `- [${r.en.title}](${SITE_URL}/ras-al-khaimah/${r.slug}): ${r.en.intro}`),
+    "",
+    "## What's new (latest trends, updated monthly)",
+    ...posts.map((p) => `- [${p.en.title}](${SITE_URL}/whats-new/${p.slug}) (${p.date}): ${p.en.description}`),
     "",
     "## Guides",
     ...guides.map((g) => `- [${g.title}](${SITE_URL}/guides/${g.slug}): ${g.description}`),

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowUp } from "@/components/client";
 import { Cta, PageHead, ServiceCard, Tag } from "@/components/ui";
 import { areas, services, wa } from "@/lib/site";
+import { rakPages } from "@/lib/rak";
 
 export function generateStaticParams() {
   return areas.map((a) => ({ slug: a.slug }));
@@ -12,7 +13,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const a = areas.find((x) => x.slug === slug);
-  return a ? meta(a.title, a.intro, `/areas/${a.slug}`) : {};
+  return a ? meta(a.title, a.intro, `/areas/${a.slug}`, a.slug === "ras-al-khaimah" ? "/ar/ras-al-khaimah" : undefined) : {};
 }
 
 export default async function AreaPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -28,6 +29,15 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
       <section className="wrap py-20 md:py-28">
         <p className="rv max-w-[62ch] text-[20px] leading-[1.55] md:text-[24px]">{a.body}</p>
       </section>
+      {a.slug === "ras-al-khaimah" && (
+        <section className="wrap pb-20 md:pb-28">
+          <Tag className="rv">Every service in Ras Al Khaimah</Tag>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {rakPages.map((r) => <li key={r.slug}><Link href={`/ras-al-khaimah/${r.slug}`} className="rv group block h-full rounded-[18px] border border-line p-6 hover:border-ink"><span className="block text-[19px] font-semibold group-hover:text-red">{r.en.short}</span><span className="mt-2 block text-[14.5px] text-ink/65">{r.en.intro}</span></Link></li>)}
+          </ul>
+          <Link href="/ar/ras-al-khaimah" hrefLang="ar" lang="ar" className="mt-6 inline-block text-[15px] font-semibold text-[#d7131b]">كل خدماتنا في رأس الخيمة بالعربية ←</Link>
+        </section>
+      )}
       <section className="wrap pb-20 md:pb-28">
         <Tag className="rv">Popular here</Tag>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

@@ -246,7 +246,7 @@ export function Footer() {
         </nav>
         <nav aria-label="Pages">
           <p className="mb-4 text-[13px] font-bold uppercase tracking-[.06em]">Pages</p>
-          <ul className="space-y-2">{[["/", "Home"], ["/services", "Services"], ["/work", "Work"], ["/about", "About"], ["/guides", "Guides"], ["/faq", "FAQ"], ["/contact", "Contact"], ["/ar", "العربية"]].map(([h, t]) => <li key={h}><Link href={h} className={col}>{t}</Link></li>)}</ul>
+          <ul className="space-y-2">{[["/", "Home"], ["/services", "Services"], ["/work", "Work"], ["/about", "About"], ["/guides", "Guides"], ["/whats-new", "What's new"], ["/faq", "FAQ"], ["/contact", "Contact"], ["/ar", "العربية"]].map(([h, t]) => <li key={h}><Link href={h} className={col}>{t}</Link></li>)}</ul>
         </nav>
         <nav aria-label="Areas we serve">
           <p className="mb-4 text-[13px] font-bold uppercase tracking-[.06em]">Areas we serve</p>

@@ -10,6 +10,7 @@ const links = [
   { href: "/ar", label: "الرئيسية" },
   { href: "/ar#services", label: "الخدمات" },
   { href: "/ar/guides", label: "الأدلة" },
+  { href: "/ar/whats-new", label: "الجديد" },
   { href: "/ar#faq", label: "الأسئلة الشائعة" },
   { href: "/ar/contact", label: "تواصل معنا" },
 ];

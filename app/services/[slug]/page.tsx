@@ -8,6 +8,7 @@ import { ArrowUp } from "@/components/client";
 import { Cta, PageHead, Pic, Tag } from "@/components/ui";
 import { services, wa } from "@/lib/site";
 import { serviceGallery, serviceImg } from "@/lib/photos";
+import { rakPages } from "@/lib/rak";
 
 const words = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen"];
 
@@ -62,6 +63,17 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section className="wrap grid gap-4 pb-20 md:grid-cols-3 md:pb-28">
         {serviceGallery[s.slug].map((p, i) => <Pic key={p} p={p} alt={`${s.title} by Signlab`} sizes="(min-width:768px) 30vw, 92vw" className="h-[340px] md:h-[400px]" delay={i * 0.1} />)}
       </section>
+
+      {rakPages.some((r) => r.service === s.slug) && (
+        <section className="wrap pb-20 md:pb-28">
+          <Tag className="rv">In Ras Al Khaimah</Tag>
+          <ul className="mt-6 grid gap-4 md:grid-cols-3">
+            {rakPages.filter((r) => r.service === s.slug).map((r) => (
+              <li key={r.slug}><Link href={`/ras-al-khaimah/${r.slug}`} className="rv group block h-full rounded-[18px] border border-line p-6 hover:border-ink"><span className="block text-[20px] font-semibold group-hover:text-red">{r.en.short} in RAK</span><span className="mt-2 block text-[15px] text-ink/65">{r.en.intro}</span></Link></li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {guides.some((g) => g.service === s.slug) && (
         <section className="wrap pb-20 md:pb-28">

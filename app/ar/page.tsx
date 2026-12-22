@@ -39,6 +39,10 @@ export default function ArHome() {
             </li>
           ))}
         </ul>
+        <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-[16px] font-semibold">
+          <Link href="/ar/ras-al-khaimah" className="text-[#d7131b] hover:underline">كل خدماتنا في رأس الخيمة ←</Link>
+          <Link href="/ar/whats-new" className="text-[#d7131b] hover:underline">أحدث الاتجاهات والأفكار ←</Link>
+        </div>
       </section>
 
       <section className="bg-soft py-16 md:py-24">
