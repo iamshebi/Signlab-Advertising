@@ -261,16 +261,16 @@ export const ofSlug = (slug: string) => services.find((s) => s.slug === slug)!;
 
 /** Home "What we make" cards, each linking to its service. */
 export const makes: { name: string; label: string; slug: string; img: string }[] = [
-  { name: "Signage Letters", label: "Signage", slug: "signage", img: "chickees" },
-  { name: "LED Screens", label: "Signage", slug: "signage", img: "shurafa" },
-  { name: "Flex & Vinyl", label: "Large format", slug: "large-format-printing", img: "grille-rollup" },
-  { name: "Vehicle Wraps", label: "Branding", slug: "vehicle-office-branding", img: "p10" },
+  { name: "Signage Letters", label: "Signage", slug: "signage", img: "p6" },
+  { name: "LED Screens", label: "Signage", slug: "signage", img: "led-screen" },
+  { name: "Flex & Vinyl", label: "Large format", slug: "large-format-printing", img: "shurafa" },
+  { name: "Vehicle Wraps", label: "Branding", slug: "vehicle-office-branding", img: "vehicle-wrap" },
   { name: "Exhibition Stands", label: "Events", slug: "exhibition-displays", img: "uaqu-rollup" },
   { name: "Business Cards", label: "Print", slug: "corporate-print-merchandise", img: "amer-card" },
   { name: "Packaging", label: "Packaging", slug: "packaging", img: "p3" },
   { name: "Uniforms", label: "Uniforms", slug: "uniforms", img: "uniform-cap-shirt" },
-  { name: "Neon Signs", label: "Signage", slug: "signage", img: "p8" },
-  { name: "Invoice & NCR Books", label: "Print", slug: "corporate-print-merchandise", img: "letterhead" },
+  { name: "Neon Signs", label: "Signage", slug: "signage", img: "neon-sign" },
+  { name: "Invoice & NCR Books", label: "Print", slug: "corporate-print-merchandise", img: "invoice-book" },
   { name: "Menus", label: "Restaurants", slug: "menus-for-outlets", img: "m3" },
   { name: "Logo & Branding", label: "Design", slug: "creative-design-branding", img: "p5" },
 ];
