@@ -7,7 +7,7 @@ import type { Post } from "./news";
 export const drafts: Post[] = [
   {
     slug: "shopfront-refresh-checklist",
-    date: "2027-01-05",
+    date: "2027-01-01",
     rak: "shop-signage",
     img: "p6",
     en: {
@@ -37,7 +37,7 @@ export const drafts: Post[] = [
   },
   {
     slug: "ramadan-signage-decor-ideas",
-    date: "2027-01-19",
+    date: "2027-01-15",
     rak: "flex-vinyl-printing",
     img: "neon-sign",
     en: {
