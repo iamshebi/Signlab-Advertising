@@ -63,9 +63,9 @@ export default async function ArGuide({ params }: { params: Promise<{ slug: stri
             <p className="mt-2 text-[15px] leading-[1.8] text-white/70">أرسل صورة ومقاسات تقريبية على واتساب لتحصل على عرض سعر مجاني.</p>
             <a href={wa(`مرحباً ساين لاب، قرأت دليل "${g.short}" وأرغب في عرض سعر.`)} target="_blank" rel="noreferrer" className="btn b-red mt-5">راسلنا على واتساب</a>
           </div>
-          {svc && <Link href={`/ar/services/${svc.slug}`} className="mt-5 block rounded-[18px] border border-line p-6 hover:border-ink"><span className="text-[13px] text-ink/50">خدمة ذات صلة</span><span className="mt-1 block text-[18px] font-semibold">{svc.title} ←</span></Link>}
+          {svc && <Link href={`/ar/services/${svc.slug}`} className="mt-5 block rounded-[18px] border border-line p-6 hover:border-ink"><span className="text-[13px] text-ink/65">خدمة ذات صلة</span><span className="mt-1 block text-[18px] font-semibold">{svc.title} ←</span></Link>}
           <div className="mt-5 rounded-[18px] border border-line p-6">
-            <p className="text-[13px] text-ink/50">أدلة أخرى</p>
+            <p className="text-[13px] text-ink/65">أدلة أخرى</p>
             <ul className="mt-2 space-y-2">{others.map((o) => <li key={o.slug}><Link href={`/ar/guides/${o.slug}`} className="text-[15.5px] font-medium hover:text-red">{o.title}</Link></li>)}</ul>
           </div>
         </aside>

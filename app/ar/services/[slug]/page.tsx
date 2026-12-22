@@ -70,7 +70,7 @@ export default async function ArService({ params }: { params: Promise<{ slug: st
           <h2 className="text-[clamp(28px,3.2vw,44px)] font-bold leading-[1.3]">أدلة مفيدة</h2>
           <ul className="mt-6 grid gap-4 md:grid-cols-2">
             {arGuides.filter((g) => g.service === s.slug).map((g) => (
-              <li key={g.slug}><Link href={`/ar/guides/${g.slug}`} className="group block rounded-[18px] border border-line p-6 hover:border-ink"><span className="block text-[20px] font-semibold group-hover:text-red">{g.title}</span><span className="mt-2 block text-[15px] leading-[1.8] text-ink/55">{g.description}</span></Link></li>
+              <li key={g.slug}><Link href={`/ar/guides/${g.slug}`} className="group block rounded-[18px] border border-line p-6 hover:border-ink"><span className="block text-[20px] font-semibold group-hover:text-red">{g.title}</span><span className="mt-2 block text-[15px] leading-[1.8] text-ink/65">{g.description}</span></Link></li>
             ))}
           </ul>
         </section>

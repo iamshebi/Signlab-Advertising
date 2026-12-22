@@ -57,9 +57,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             <p className="mt-2 text-[15px] text-white/70">Send a photo and rough measurements on WhatsApp for a free quote.</p>
             <a href={wa(`Hello Signlab, I read your guide "${g.short}" and would like a quote.`)} target="_blank" rel="noreferrer" className="btn b-red mt-5">Message us on WhatsApp</a>
           </div>
-          {svc && <Link href={`/services/${svc.slug}`} className="mt-5 block rounded-[18px] border border-line p-6 hover:border-ink"><span className="text-[13px] text-ink/50">Related service</span><span className="mt-1 block text-[18px] font-semibold">{svc.title} →</span></Link>}
+          {svc && <Link href={`/services/${svc.slug}`} className="mt-5 block rounded-[18px] border border-line p-6 hover:border-ink"><span className="text-[13px] text-ink/65">Related service</span><span className="mt-1 block text-[18px] font-semibold">{svc.title} →</span></Link>}
           <div className="mt-5 rounded-[18px] border border-line p-6">
-            <p className="text-[13px] text-ink/50">More guides</p>
+            <p className="text-[13px] text-ink/65">More guides</p>
             <ul className="mt-2 space-y-2">{others.map((o) => <li key={o.slug}><Link href={`/guides/${o.slug}`} className="text-[15.5px] font-medium hover:text-red">{o.title}</Link></li>)}</ul>
           </div>
         </aside>

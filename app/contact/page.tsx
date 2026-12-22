@@ -31,7 +31,7 @@ export default function Contact() {
         <div>
           {cards.map(([k, v, h], i) => (
             <div key={k} className="rv border-t border-line py-[22px]" style={{ ["--rd" as string]: `${i * 0.06}s` }}>
-              <p className="text-[13px] font-bold uppercase tracking-[.05em] text-ink/45">{k}</p>
+              <p className="text-[13px] font-bold uppercase tracking-[.05em] text-ink/65">{k}</p>
               <a href={h} target={h.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="mt-1 block [overflow-wrap:anywhere] text-[22px] font-semibold transition-colors hover:text-red">{v}</a>
             </div>
           ))}

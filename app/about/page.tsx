@@ -56,7 +56,7 @@ export default function About() {
         <dl>
           {glance.map(([k, v], i) => (
             <div key={k} className="rv grid gap-1 border-t border-line py-5 sm:grid-cols-[180px_1fr] sm:gap-6" style={{ ["--rd" as string]: `${i * 0.04}s` }}>
-              <dt className="text-[14px] font-bold uppercase tracking-[.04em] text-ink/45">{k}</dt>
+              <dt className="text-[14px] font-bold uppercase tracking-[.04em] text-ink/65">{k}</dt>
               <dd className="text-[17px] font-medium">{v}</dd>
             </div>
           ))}

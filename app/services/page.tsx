@@ -18,7 +18,7 @@ export default function Services() {
           <div className="rv flex flex-col justify-between gap-6 rounded-[16px] bg-soft p-7 sm:col-span-2 lg:col-span-3 lg:flex-row lg:items-center">
             <div>
               <p className="text-[28px] font-semibold leading-tight">Not sure what you need? Ask us.</p>
-              <p className="mt-2 text-ink/55">Send a photo or a short description and we will suggest the right options.</p>
+              <p className="mt-2 text-ink/65">Send a photo or a short description and we will suggest the right options.</p>
             </div>
             <a href={wa("Hello Signlab, I am not sure what I need. Can you suggest options?")} target="_blank" rel="noreferrer" className="btn b-red self-start lg:self-auto">Chat on WhatsApp <ArrowUp /></a>
           </div>

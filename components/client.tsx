@@ -236,7 +236,7 @@ export function ServiceList() {
               onFocus={() => setA(i)}
               className="group grid grid-cols-1 items-center gap-3 border-t border-dashed border-red/50 py-[26px] md:grid-cols-[80px_1fr_44px]"
             >
-              <span className={`text-[14px] font-semibold transition-colors duration-500 ${on ? "text-red" : "text-white/40"}`}>[{String(i + 1).padStart(2, "0")}]</span>
+              <span className={`text-[14px] font-semibold transition-colors duration-500 ${on ? "text-red" : "text-white/60"}`}>[{String(i + 1).padStart(2, "0")}]</span>
               <span>
                 <span className={`block text-[22px] font-semibold tracking-[-0.02em] transition-colors duration-500 md:text-[34px] ${on ? "text-white" : "text-white/55"}`}>{s.title}</span>
                 <span className={`grid transition-[grid-template-rows,opacity] duration-700 [transition-timing-function:var(--ease-out)] ${on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
@@ -282,7 +282,7 @@ export function WorkGrid() {
                 <div className={`relative overflow-hidden rounded-[16px] bg-soft ${hts[(ci + j) % 5]}`}>
                   <Image src={ph(w.p)} alt={w.title} fill sizes="(min-width:768px) 30vw, 92vw" className="object-cover transition-transform duration-1000 [transition-timing-function:var(--ease-out)] group-hover:scale-[1.05]" />
                 </div>
-                <figcaption className="mt-2.5 flex justify-between text-[15px]"><b className="font-semibold">{w.title}</b><span className="text-[13px] text-ink/55">{w.cat}</span></figcaption>
+                <figcaption className="mt-2.5 flex justify-between text-[15px]"><b className="font-semibold">{w.title}</b><span className="text-[13px] text-ink/65">{w.cat}</span></figcaption>
               </figure>
             ))}
           </div>
@@ -304,7 +304,7 @@ export function Faq({ items = generalFaq }: { items?: typeof generalFaq }) {
             <span className={`grid h-[34px] w-[34px] place-items-center rounded-full text-[18px] transition-all duration-500 ${o === i ? "rotate-45 bg-red text-white" : "border border-line"}`}>+</span>
           </button>
           <div className={`grid transition-[grid-template-rows] duration-700 [transition-timing-function:var(--ease-out)] ${o === i ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
-            <div className="overflow-hidden"><p className="max-w-[70ch] pb-7 text-ink/55">{f.a}</p></div>
+            <div className="overflow-hidden"><p className="max-w-[70ch] pb-7 text-ink/65">{f.a}</p></div>
           </div>
         </div>
       ))}
@@ -341,7 +341,7 @@ export function QuoteForm({ dark = false, lang = "en", idp = "q", options }: { d
   const t = QF[lang];
   const opts = options ?? services.map((s) => s.title);
   const f = dark
-    ? "h-[54px] w-full rounded-[12px] border border-white/15 bg-white/[.06] px-[18px] text-[15px] text-white placeholder:text-white/40 outline-none transition-colors focus:border-red [&>option]:text-ink"
+    ? "h-[54px] w-full rounded-[12px] border border-white/15 bg-white/[.06] px-[18px] text-[15px] text-white placeholder:text-white/60 outline-none transition-colors focus:border-red [&>option]:text-ink"
     : "h-[54px] w-full rounded-[12px] border border-line bg-white px-[18px] text-[15px] outline-none transition-colors focus:border-red";
   return (
     <form
@@ -373,7 +373,7 @@ export function QuoteForm({ dark = false, lang = "en", idp = "q", options }: { d
       }}
     >
       <h2 className={`font-bold tracking-[-0.02em] ${dark ? "text-[24px] md:text-[26px]" : "text-[28px]"}`}>{t.title}</h2>
-      <p className={`mt-1 ${dark ? "text-[14.5px] text-white/55" : "text-ink/55"}`}>{t.intro}</p>
+      <p className={`mt-1 ${dark ? "text-[14.5px] text-white/55" : "text-ink/65"}`}>{t.intro}</p>
       <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
         <label className="sr-only" htmlFor={`${idp}1`}>{t.name}</label><input id={`${idp}1`} name="name" required placeholder={t.name} autoComplete="name" className={f} />
@@ -391,7 +391,7 @@ export function QuoteForm({ dark = false, lang = "en", idp = "q", options }: { d
         <label className="sr-only" htmlFor={`${idp}4`}>{t.details}</label><textarea id={`${idp}4`} name="details" rows={3} placeholder={t.details} className={`${f} h-auto py-4 sm:col-span-2`} />
       </div>
       <button type="submit" className="btn b-red mt-5">{t.send} <ArrowUp /></button>
-      <p className={`mt-3 text-[13.5px] ${dark ? "text-white/55" : "text-ink/55"}`} aria-live="polite">{sent ? t.thanks : <>{t.or} <a href={`mailto:${site.email}`} dir="ltr" className={`font-semibold underline decoration-red underline-offset-4 ${dark ? "text-white" : "text-ink"}`}>{site.email}</a></>}</p>
+      <p className={`mt-3 text-[13.5px] ${dark ? "text-white/55" : "text-ink/65"}`} aria-live="polite">{sent ? t.thanks : <>{t.or} <a href={`mailto:${site.email}`} dir="ltr" className={`font-semibold underline decoration-red underline-offset-4 ${dark ? "text-white" : "text-ink"}`}>{site.email}</a></>}</p>
     </form>
   );
 }
@@ -525,7 +525,7 @@ export function WaLangPicker() {
             </form>
           )}
         </div>
-        <p className="mt-4 text-[13px] text-ink/50">WhatsApp opens with your choice added to the message.</p>
+        <p className="mt-4 text-[13px] text-ink/65">WhatsApp opens with your choice added to the message.</p>
       </div>
     </div>,
     document.body

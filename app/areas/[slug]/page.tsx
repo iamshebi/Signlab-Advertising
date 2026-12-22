@@ -34,7 +34,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
           {a.popular.map((slug, i) => <ServiceCard key={slug} slug={slug} i={services.findIndex((s) => s.slug === slug)} delay={i * 0.07} />)}
         </div>
         <Link href={`/areas/${other.slug}`} className="rv group mt-12 flex items-center justify-between gap-6 rounded-[16px] border border-line p-6 transition-colors hover:border-ink md:p-8">
-          <span><span className="block text-[13px] font-bold uppercase tracking-[.05em] text-ink/45">Also see</span><span className="mt-1 block text-[24px] font-semibold tracking-[-0.02em] md:text-[30px]">{other.title}</span></span>
+          <span><span className="block text-[13px] font-bold uppercase tracking-[.05em] text-ink/65">Also see</span><span className="mt-1 block text-[24px] font-semibold tracking-[-0.02em] md:text-[30px]">{other.title}</span></span>
           <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-soft transition-colors group-hover:bg-red group-hover:text-white"><ArrowUp /></span>
         </Link>
       </section>

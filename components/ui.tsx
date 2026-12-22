@@ -41,7 +41,7 @@ export function Words({ text, grey, className = "", as: As = "p" }: { text: stri
     <As data-words className={className}>
       <span className="sr-only">{text} {grey}</span>
       <span aria-hidden="true">
-        {words.map(([w, g], i) => <span key={i} className="word" style={g ? { color: "color-mix(in srgb, currentColor 38%, transparent)" } : undefined}>{w}{" "}</span>)}
+        {words.map(([w, g], i) => <span key={i} className="word" style={g ? { color: "color-mix(in srgb, currentColor 55%, transparent)" } : undefined}>{w}{" "}</span>)}
       </span>
     </As>
   );
@@ -112,14 +112,14 @@ export function Steps({ soft = false }: { soft?: boolean }) {
         <Tag className="rv">How it works</Tag>
         <div className="mb-12 mt-5 flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <h2 className="h2 rv">From idea <span className="g">to installed.</span></h2>
-          <p className="rv max-w-[40ch] text-ink/55">A simple five-step process, handled by one team from your first message to the final fitting.</p>
+          <p className="rv max-w-[40ch] text-ink/65">A simple five-step process, handled by one team from your first message to the final fitting.</p>
         </div>
         <ol className="grid gap-px overflow-hidden rounded-[14px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
           {steps.map((s, i) => (
             <li key={s.t} className="rv flex flex-col bg-white p-6 md:p-7" style={{ ["--rd" as string]: `${i * 0.08}s` }}>
               <span className="text-[52px] font-bold leading-none tracking-[-0.04em] text-red md:text-[60px]">0{i + 1}</span>
               <span className="mt-8 text-[21px] font-bold">{s.t}</span>
-              <span className="mt-2 text-[15px] text-ink/55">{s.d}</span>
+              <span className="mt-2 text-[15px] text-ink/65">{s.d}</span>
             </li>
           ))}
         </ol>
@@ -165,7 +165,7 @@ export function WhyPanel() {
               <div className="px-3 pb-4 pt-5">
                 <p className="text-[13px] font-bold text-red">0{i + 1}</p>
                 <p className="mt-1 text-[20px] font-bold">{w.t}</p>
-                <p className="mt-2 text-[14.5px] text-ink/55">{w.d}</p>
+                <p className="mt-2 text-[14.5px] text-ink/65">{w.d}</p>
               </div>
             </div>
           ))}
@@ -259,11 +259,11 @@ export function Footer() {
             <li><a href={site.phoneHref} className={col}>{site.phone}</a></li>
             <li><a href={`mailto:${site.email}`} className={`${col} [overflow-wrap:anywhere]`}>{site.email}</a></li>
             <li><a href={site.instagram} target="_blank" rel="noreferrer" className={col}>Instagram {site.instagramHandle}</a></li>
-            <li><a href={site.reviews} target="_blank" rel="noreferrer" className={`${col} font-semibold !text-red`}>Review us on Google</a></li>
+            <li><a href={site.reviews} target="_blank" rel="noreferrer" className={`${col} font-semibold !text-[#d7131b]`}>Review us on Google</a></li>
           </ul>
         </div>
       </div>
-      <div className="flex flex-col justify-between gap-2 pt-7 text-[13px] text-ink/50 md:flex-row">
+      <div className="flex flex-col justify-between gap-2 pt-7 text-[13px] text-ink/65 md:flex-row">
         <p>Signage · Printing · Branding, Ras Al Khaimah, UAE.</p>
         <p>© {new Date().getFullYear()} Signlab Advertising. All rights reserved.</p>
       </div>
@@ -280,7 +280,7 @@ export function ServiceCard({ slug, i, delay = 0 }: { slug: string; i: number; d
       <div className="p-6">
         <p className="text-[13px] font-bold text-red">{String(i + 1).padStart(2, "0")}</p>
         <p className="mt-1.5 text-[23px] font-semibold leading-tight tracking-[-0.01em]">{s.title}</p>
-        <p className="mt-2 text-[15px] text-ink/55">{s.short}</p>
+        <p className="mt-2 text-[15px] text-ink/65">{s.short}</p>
         <p className="mt-[18px] text-[14px] font-bold">{s.items.length} {s.itemsLabel ? "categories" : "products"} <span className="inline-block transition-transform duration-500 group-hover:translate-x-1">→</span></p>
       </div>
     </Link>

@@ -45,13 +45,13 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <div>
           <Tag className="rv">What&apos;s included</Tag>
           <h2 className="h2 rv mb-7 mt-5 !text-[clamp(32px,3.2vw,44px)]">{words[s.items.length]} ways <span className="g">we can help.</span></h2>
-          {s.itemsLabel && <p className="rv -mt-3 mb-6 text-[14px] font-bold uppercase tracking-[.05em] text-ink/45">By {s.itemsLabel.toLowerCase()}</p>}
+          {s.itemsLabel && <p className="rv -mt-3 mb-6 text-[14px] font-bold uppercase tracking-[.05em] text-ink/65">By {s.itemsLabel.toLowerCase()}</p>}
           <div className="grid gap-x-8 sm:grid-cols-2">
             {s.items.map((it, i) => (
               <div key={it.name} className="rv border-t border-line py-[22px]" style={{ ["--rd" as string]: `${(i % 2) * 0.08}s` }}>
                 <p className="text-[13px] font-bold text-red">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="mt-1.5 text-[20px] font-semibold">{it.name}</h3>
-                <p className="mt-1.5 text-[15px] text-ink/55">{it.text}</p>
+                <p className="mt-1.5 text-[15px] text-ink/65">{it.text}</p>
               </div>
             ))}
           </div>
@@ -68,7 +68,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <Tag className="rv">Helpful guides</Tag>
           <ul className="mt-6 grid gap-4 md:grid-cols-2">
             {guides.filter((g) => g.service === s.slug).map((g) => (
-              <li key={g.slug}><Link href={`/guides/${g.slug}`} className="rv group block rounded-[18px] border border-line p-6 hover:border-ink"><span className="block text-[20px] font-semibold group-hover:text-red">{g.title}</span><span className="mt-2 block text-[15px] text-ink/55">{g.description}</span></Link></li>
+              <li key={g.slug}><Link href={`/guides/${g.slug}`} className="rv group block rounded-[18px] border border-line p-6 hover:border-ink"><span className="block text-[20px] font-semibold group-hover:text-red">{g.title}</span><span className="mt-2 block text-[15px] text-ink/65">{g.description}</span></Link></li>
             ))}
           </ul>
         </section>
