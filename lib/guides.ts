@@ -251,4 +251,24 @@ export const guides: Guide[] = [
       { q: "Does Signlab print NFC and PVC cards?", a: "Yes. Signlab Advertising prints PVC cards and NFC business cards, plus NFC tags and review stands, from its workshop in Al Dhait, Ras Al Khaimah." },
     ],
   },
+  {
+    slug: "signboard-permit-ras-al-khaimah",
+    title: "How to get a signboard permit in Ras Al Khaimah",
+    short: "Signboard permits in RAK",
+    description: "What a commercial signboard permit in Ras Al Khaimah needs: who applies, the documents, fees, the 16-day timeline and the design rules your sign must follow.",
+    service: "signage",
+    sections: [
+      { h: "Who applies for the permit", p: ["In Ras Al Khaimah, a commercial signboard permit is requested by an advertising company that holds a valid trade licence in the emirate, not by the shop owner directly. The sign company applies on the RAK Digital portal (rakdigital.rak.ae) using UAE Pass, and the business authorises them with an assignment letter."] },
+      { h: "Documents you will need", p: ["Your sign company will ask you for a copy of your trade licence and a signed assignment letter. They prepare the sign design with dimensions and site measurements, and a visual of the sign on your building that shows how it sits next to neighbouring signs. If the sign uses a registered trademark, a no-objection certificate from the trademark's authorised agent is also needed."] },
+      { h: "Fees and timing", p: ["RAK Municipality lists an inspection fee of AED 100, AED 400 for the main board, AED 400 for each side or projecting sign, and AED 400 per trademark. Processing takes about 16 working days, and the permit is valid for one year. Fees can change, so confirm the current amounts on the RAK Digital portal before you budget."] },
+      { h: "Design rules your sign must follow", p: ["The trade name on the sign must match your licence, and Arabic must cover at least 50% of the advertising space. The sign should cover the width of your premises but not more than 40% of the commercial facade, sit at the top of the front facade or directly on the sides, and must not block doors or windows. Materials must be non-flammable, and electrical transformers and connections need weatherproof covers."] },
+      { h: "Plan the permit into your opening date", p: ["Because approval takes around three weeks, start the permit as soon as your trade licence is ready. A sign company can design and produce the board while the permit is processed, then install it once it is approved."] },
+    ],
+    faq: [
+      { q: "How long does a signboard permit take in Ras Al Khaimah?", a: "RAK Municipality states about 16 working days for a commercial signboard permit. The permit is valid for one year." },
+      { q: "Can a shop owner apply for the signboard permit directly?", a: "No. The application must be made by an advertising company with a valid trade licence in Ras Al Khaimah, through the RAK Digital portal." },
+      { q: "Does my shop sign need Arabic?", a: "Yes. Arabic must cover at least 50% of the advertising space, and the trade name must match your licence." },
+      { q: "Can Signlab help with my signboard permit?", a: "Ask Signlab Advertising about the permit when you request a quote for your sign, and the team will explain the documents and timing for your shop." },
+    ],
+  },
 ];

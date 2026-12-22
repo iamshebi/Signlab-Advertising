@@ -85,7 +85,7 @@ export function Strip() {
         </div>
         <div className="relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_88%,transparent)]">
           <div data-marquee className="marquee flex w-max gap-11 will-change-transform">
-            {[...strip, ...strip, ...strip].map((p, i) => <span key={i} className="flex items-center gap-11 whitespace-nowrap text-[19px] font-semibold text-ink/35">{p}<span className="h-1.5 w-1.5 rounded-full bg-red" /></span>)}
+            {[...strip, ...strip, ...strip].map((p, i) => <span key={i} className="flex items-center gap-11 whitespace-nowrap text-[19px] font-semibold text-ink/60">{p}<span className="h-1.5 w-1.5 rounded-full bg-red" /></span>)}
           </div>
         </div>
       </div>
@@ -148,6 +148,7 @@ export function Industries() {
 
 export function WhyPanel() {
   const pics = ["chickees", "signlab-brochure", "uaqu-rollup", "battot-menu"];
+  const picAlt = ["Chickees Restaurant shopfront graphics by Signlab", "Signlab company profile brochure", "Umm Al Quwain University roll-up stand", "Battot Cafe menu designed and printed by Signlab"];
   return (
     <section className="p-2.5 md:p-4">
       <div className="relative overflow-hidden rounded-[18px] bg-ink px-5 py-20 text-white md:rounded-[24px] md:px-12 md:py-28">
@@ -160,7 +161,7 @@ export function WhyPanel() {
         <div className="relative mx-auto mt-14 grid max-w-[1240px] gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {why.map((w, i) => (
             <div key={w.t} className="rv group rounded-[16px] bg-white p-2.5 text-ink transition-transform duration-700 [transition-timing-function:var(--ease-out)] hover:-translate-y-1.5" style={{ ["--rd" as string]: `${i * 0.08}s` }}>
-              <div className="rvi relative h-[200px] overflow-hidden rounded-[10px]"><Image src={ph(pics[i])} alt="" fill sizes="(min-width:1024px) 22vw, (min-width:640px) 45vw, 90vw" className="object-cover transition-transform duration-1000 group-hover:scale-105" /></div>
+              <div className="rvi relative h-[200px] overflow-hidden rounded-[10px]"><Image src={ph(pics[i])} alt={picAlt[i]} fill sizes="(min-width:1024px) 22vw, (min-width:640px) 45vw, 90vw" className="object-cover transition-transform duration-1000 group-hover:scale-105" /></div>
               <div className="px-3 pb-4 pt-5">
                 <p className="text-[13px] font-bold text-red">0{i + 1}</p>
                 <p className="mt-1 text-[20px] font-bold">{w.t}</p>

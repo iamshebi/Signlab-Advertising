@@ -105,7 +105,7 @@ export function Intro() {
     if (!document.documentElement.classList.contains("intro-on")) { setShow(false); return; }
     window.scrollTo(0, 0);
     lenis?.stop();
-    const t = setTimeout(() => { setShow(false); lenis?.start(); }, 1900);
+    const t = setTimeout(() => { setShow(false); lenis?.start(); }, 1200);
     return () => clearTimeout(t);
   }, []);
   return (
@@ -591,12 +591,18 @@ export function BrandReel({ className = "" }: { className?: string }) {
   const v = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const el = v.current; if (!el) return;
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const apply = () => { if (mq.matches) el.pause(); else el.play().catch(() => {}); };
-    apply(); mq.addEventListener("change", apply);
-    return () => mq.removeEventListener("change", apply);
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    // Load and play only when the reel is near the screen, so it does not slow the first load.
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !still.matches) {
+        if (!el.src) { el.src = "/video/brand-reel.mp4"; el.load(); }
+        el.play().catch(() => {});
+      } else el.pause();
+    }, { rootMargin: "300px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
   return (
-    <video ref={v} className={className} src="/video/brand-reel.mp4" poster="/video/brand-reel-poster.jpg" autoPlay muted loop playsInline preload="metadata" disablePictureInPicture disableRemotePlayback aria-hidden="true" tabIndex={-1} />
+    <video ref={v} className={className} poster="/video/brand-reel-poster.jpg" muted loop playsInline preload="none" disablePictureInPicture disableRemotePlayback aria-hidden="true" tabIndex={-1} />
   );
 }

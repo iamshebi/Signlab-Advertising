@@ -4,7 +4,7 @@ import { ArrowUp, Faq } from "@/components/client";
 import { Cta, PageHead, Pic } from "@/components/ui";
 import { generalFaq, wa } from "@/lib/site";
 
-export const metadata: Metadata = meta("FAQ", "Answers about Signlab Advertising: services, location, areas served, quotes, design, installation, timings and file formats.", "/faq");
+export const metadata: Metadata = meta("FAQ: Signage & Printing in RAK", "Answers about Signlab Advertising: services, location, areas served, quotes, design, installation, timings and file formats.", "/faq");
 
 export default function FaqPage() {
   const ld = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: generalFaq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };

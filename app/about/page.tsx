@@ -5,7 +5,7 @@ import { Cta, PageHead, Pic, Tag, Industries } from "@/components/ui";
 import { MarkBase } from "@/components/ui-logo";
 import { site, values, wa } from "@/lib/site";
 
-export const metadata: Metadata = meta("About", "Signlab Advertising is a full-service signage, printing and branding company based in Al Dhait, RAK, serving Ras Al Khaimah and the whole UAE.", "/about");
+export const metadata: Metadata = meta("About Us: Sign Company in RAK", "Signlab Advertising is a full-service signage, printing and branding company based in Al Dhait, RAK, serving Ras Al Khaimah and the whole UAE.", "/about");
 
 const glance: [string, string][] = [
   ["Company", "Signlab Advertising"],
