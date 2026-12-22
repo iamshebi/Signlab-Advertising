@@ -20,12 +20,12 @@ export default function ArGuides() {
           {arGuides.map((g, i) => (
             <li key={g.slug}>
               <Link href={`/ar/guides/${g.slug}`} className="group grid gap-3 py-8 md:grid-cols-[80px_1fr_auto] md:items-center md:gap-8">
-                <span className="text-[14px] text-ink/40">0{i + 1}</span>
+                <span className="text-[14px] text-ink/65">0{i + 1}</span>
                 <span>
                   <span className="block text-[22px] font-semibold leading-snug md:text-[28px] group-hover:text-red">{g.title}</span>
                   <span className="mt-2 block max-w-[640px] text-[15.5px] leading-[1.8] text-ink/60">{g.description}</span>
                 </span>
-                <span className="text-[14px] font-semibold text-red">اقرأ الدليل ←</span>
+                <span className="text-[14px] font-semibold text-[#d7131b]">اقرأ الدليل ←</span>
               </Link>
             </li>
           ))}

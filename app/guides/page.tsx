@@ -15,12 +15,12 @@ export default function GuidesPage() {
           {guides.map((g, i) => (
             <li key={g.slug}>
               <Link href={`/guides/${g.slug}`} className="group grid gap-3 py-8 md:grid-cols-[80px_1fr_auto] md:items-center md:gap-8">
-                <span className="text-[14px] text-ink/40">0{i + 1}</span>
+                <span className="text-[14px] text-ink/65">0{i + 1}</span>
                 <span>
                   <span className="block text-[24px] font-semibold leading-tight md:text-[30px] group-hover:text-red">{g.title}</span>
                   <span className="mt-2 block max-w-[640px] text-[15.5px] text-ink/60">{g.description}</span>
                 </span>
-                <span className="text-[14px] font-semibold text-red">Read guide →</span>
+                <span className="text-[14px] font-semibold text-[#d7131b]">Read guide →</span>
               </Link>
             </li>
           ))}

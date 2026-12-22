@@ -31,10 +31,10 @@ export default function ArHome() {
           {arServices.map((s, i) => (
             <li key={s.slug}>
               <Link href={`/ar/services/${s.slug}`} className="group flex h-full flex-col rounded-[18px] border border-line p-6 transition-colors hover:border-ink">
-                <span className="text-[13px] text-ink/40">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-[13px] text-ink/65">{String(i + 1).padStart(2, "0")}</span>
                 <span className="mt-3 text-[21px] font-semibold leading-snug group-hover:text-red">{s.title}</span>
                 <span className="mt-2 text-[15px] leading-[1.8] text-ink/60">{s.short}</span>
-                <span className="mt-auto pt-5 text-[14px] font-semibold text-red">التفاصيل ←</span>
+                <span className="mt-auto pt-5 text-[14px] font-semibold text-[#d7131b]">التفاصيل ←</span>
               </Link>
             </li>
           ))}
