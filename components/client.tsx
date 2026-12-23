@@ -105,7 +105,7 @@ export function Intro() {
     if (!document.documentElement.classList.contains("intro-on")) { setShow(false); return; }
     window.scrollTo(0, 0);
     lenis?.stop();
-    const t = setTimeout(() => { setShow(false); lenis?.start(); }, 1200);
+    const t = setTimeout(() => { setShow(false); lenis?.start(); }, 700);
     return () => clearTimeout(t);
   }, []);
   return (

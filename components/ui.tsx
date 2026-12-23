@@ -264,7 +264,7 @@ export function Footer() {
         </div>
       </div>
       <div className="flex flex-col justify-between gap-2 pt-7 text-[13px] text-ink/65 md:flex-row">
-        <p>Signage · Printing · Branding, Ras Al Khaimah, UAE.</p>
+        <p>Signlab Advertising (Sign Lab Advertising, <span lang="ar">ساين لاب للإعلان</span>) · Signage, printing and branding · Shop 15, Al Dhait, Ras Al Khaimah, UAE.</p>
         <p>© {new Date().getFullYear()} Signlab Advertising. All rights reserved.</p>
       </div>
     </footer>

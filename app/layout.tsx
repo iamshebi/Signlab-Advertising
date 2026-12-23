@@ -31,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <head>
         {/* Show the logo intro once per visit; decided before the page paints so nothing flashes. */}
-        <script dangerouslySetInnerHTML={{ __html: `try{if(!sessionStorage.getItem("sl-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-on");sessionStorage.setItem("sl-intro","1")}}catch(e){}` }} />
+        <script dangerouslySetInnerHTML={{ __html: `try{if(/^\\/ar(\\/|$)/.test(location.pathname)){document.documentElement.lang="ar"}}catch(e){}try{if(!sessionStorage.getItem("sl-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-on");sessionStorage.setItem("sl-intro","1")}}catch(e){}` }} />
       </head>
       <body>
         <Intro />

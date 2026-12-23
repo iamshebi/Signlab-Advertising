@@ -94,14 +94,14 @@ body { background: #fff; color: var(--color-ink); font-family: var(--font-sans);
 .intro { clip-path: inset(0 0 0 0); transition: clip-path .8s var(--ease-out), visibility 0s linear .8s; }
 .intro.intro-done { clip-path: inset(0 0 100% 0); visibility: hidden; }
 html:not(.intro-on) .intro { display: none; }
-.intro-mark { animation: mark-in .8s var(--ease-out) .05s both; }
+.intro-mark { animation: mark-in .5s var(--ease-out) .05s both; }
 @keyframes mark-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-.intro-word { animation: word-in .8s var(--ease-out) .3s both; }
+.intro-word { animation: word-in .5s var(--ease-out) .15s both; }
 @keyframes word-in { from { transform: translateY(110%); } to { transform: none; } }
-.intro-bar { animation: bar 1.2s var(--ease-out) both; }
+.intro-bar { animation: bar .7s var(--ease-out) both; }
 @keyframes bar { from { width: 0; } to { width: 100%; } }
 /* Hero waits for the intro, so its letters light up as the screen lifts */
-.intro-on .lit, .intro-on .rise, .intro-on .settle { animation-delay: calc(var(--d, 0s) + 1.2s); }
+.intro-on .lit, .intro-on .rise, .intro-on .settle { animation-delay: calc(var(--d, 0s) + .7s); }
 
 /* Page change: dark panel with a red line lifts away */
 .curtain { animation: curtain 1.05s var(--ease-out) both; }
