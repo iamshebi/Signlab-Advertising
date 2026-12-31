@@ -267,12 +267,12 @@ export const makes: { name: string; label: string; slug: string; img: string }[]
   { name: "Vehicle Wraps", label: "Branding", slug: "vehicle-office-branding", img: "vehicle-wrap" },
   { name: "Exhibition Stands", label: "Events", slug: "exhibition-displays", img: "uaqu-rollup" },
   { name: "Business Cards", label: "Print", slug: "corporate-print-merchandise", img: "amer-card" },
-  { name: "Packaging", label: "Packaging", slug: "packaging", img: "p3" },
+  { name: "Packaging", label: "Packaging", slug: "packaging", img: "b1" },
   { name: "Uniforms", label: "Uniforms", slug: "uniforms", img: "uniform-cap-shirt" },
   { name: "Neon Signs", label: "Signage", slug: "signage", img: "neon-sign" },
   { name: "Invoice & NCR Books", label: "Print", slug: "corporate-print-merchandise", img: "invoice-book" },
-  { name: "Menus", label: "Restaurants", slug: "menus-for-outlets", img: "m3" },
-  { name: "Logo & Branding", label: "Design", slug: "creative-design-branding", img: "p5" },
+  { name: "Menus", label: "Restaurants", slug: "menus-for-outlets", img: "ghancha-menu-brown" },
+  { name: "Logo & Branding", label: "Design", slug: "creative-design-branding", img: "battot-cover" },
 ];
 
 export const strip = ["Signage Letters", "LED Screens", "ACP Cladding", "Neon Signs", "Vehicle Wraps", "UV Printing", "Exhibition Stands", "Invoice Books", "Uniforms"];

@@ -21,7 +21,7 @@ export const rakPages: RakPage[] = [
     slug: "shop-signage",
     service: "signage",
     img: "p6",
-    gallery: ["chickees", "p5", "neon-sign"],
+    gallery: ["chickees", "led-screen", "neon-sign"],
     en: {
       title: "Shop signage & 3D letter signs in Ras Al Khaimah",
       short: "Shop signage",
@@ -61,7 +61,7 @@ export const rakPages: RakPage[] = [
     slug: "led-screens-digital-signage",
     service: "signage",
     img: "led-screen",
-    gallery: ["led-screen", "neon-sign", "m3"],
+    gallery: ["led-screen", "neon-sign", "ghancha-menu-brown"],
     en: {
       title: "LED screens & digital signage in Ras Al Khaimah",
       short: "LED screens & digital signage",
@@ -101,7 +101,7 @@ export const rakPages: RakPage[] = [
     slug: "neon-signs",
     service: "signage",
     img: "neon-sign",
-    gallery: ["neon-sign", "chickees", "p5"],
+    gallery: ["chickees", "led-screen", "p6"],
     en: {
       title: "Custom neon signs in Ras Al Khaimah",
       short: "Neon signs",
@@ -177,7 +177,7 @@ export const rakPages: RakPage[] = [
     slug: "vehicle-wraps",
     service: "vehicle-office-branding",
     img: "vehicle-wrap",
-    gallery: ["vehicle-wrap", "p5", "letterhead"],
+    gallery: ["vehicle-wrap", "p6", "letterhead"],
     en: {
       title: "Vehicle wraps & fleet branding in Ras Al Khaimah",
       short: "Vehicle wraps",
@@ -369,7 +369,7 @@ export const rakPages: RakPage[] = [
     slug: "acrylic-qr-review-stands",
     service: "exhibition-displays",
     img: "p6",
-    gallery: ["p6", "m3", "amer-card"],
+    gallery: ["p6", "ghancha-menu-brown", "amer-card"],
     en: {
       title: "Acrylic stands & Google review QR stands in Ras Al Khaimah",
       short: "Acrylic & QR review stands",
@@ -406,8 +406,8 @@ export const rakPages: RakPage[] = [
   {
     slug: "packaging-printing",
     service: "packaging",
-    img: "p3",
-    gallery: ["p3", "p0", "b1"],
+    img: "b1",
+    gallery: ["b1", "signlab-brochure", "f1"],
     en: {
       title: "Packaging & printed boxes in Ras Al Khaimah",
       short: "Packaging & boxes",
@@ -482,8 +482,8 @@ export const rakPages: RakPage[] = [
   {
     slug: "menu-printing",
     service: "menus-for-outlets",
-    img: "battot-menu",
-    gallery: ["battot-menu", "m1", "m3"],
+    img: "battot-cover",
+    gallery: ["ghancha-menu-brown", "ghancha-menu-light", "battot-kids"],
     en: {
       title: "Menu design & printing in Ras Al Khaimah",
       short: "Menu design & printing",
@@ -520,8 +520,8 @@ export const rakPages: RakPage[] = [
   {
     slug: "logo-design-branding",
     service: "creative-design-branding",
-    img: "p5",
-    gallery: ["p5", "p1", "battot-cover"],
+    img: "p6",
+    gallery: ["f1", "letterhead", "battot-kids"],
     en: {
       title: "Logo design & branding in Ras Al Khaimah",
       short: "Logo design & branding",
@@ -558,8 +558,8 @@ export const rakPages: RakPage[] = [
   {
     slug: "websites-digital-marketing",
     service: "digital-solutions",
-    img: "social-post",
-    gallery: ["social-post", "p9", "p1"],
+    img: "p9",
+    gallery: ["p9", "p10", "p7"],
     en: {
       title: "Websites, social media & Google Maps setup in Ras Al Khaimah",
       short: "Websites & digital marketing",

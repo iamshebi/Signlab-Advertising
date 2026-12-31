@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { LogoBase, LogoWord, MarkBase } from "./ui-logo";
 import { services, site, wa, generalFaq, QUOTE_MSG, LANGS, langLine } from "@/lib/site";
-import { ph, serviceImg, workCats, workItems } from "@/lib/photos";
+import { keepCats, ph, serviceImg, workCats, workItems } from "@/lib/photos";
 
 export const navLinks = [
   { href: "/services", label: "Services" },
@@ -274,6 +274,13 @@ export function WorkGrid() {
           <button key={c} role="tab" aria-selected={cat === c} onClick={() => setCat(c)} className={`rounded-full border px-4 py-[9px] text-[14px] font-semibold transition-colors duration-300 ${cat === c ? "border-ink bg-ink text-white" : "border-line hover:border-ink"}`}>{c}</button>
         ))}
       </div>
+      {items.length === 0 && keepCats[cat] && (
+        <div className="rounded-[18px] border border-line p-8 md:p-10">
+          <p className="text-[20px] font-semibold">New {cat.toLowerCase()} photos are on the way.</p>
+          <p className="mt-2 max-w-[56ch] text-ink/70">We design and print boxes, bags, cups, labels and gift packaging. See the service or message us for samples.</p>
+          <Link href={`/services/${keepCats[cat]}`} className="mt-5 inline-block font-semibold text-[#d7131b] hover:underline">View {cat} service →</Link>
+        </div>
+      )}
       <div key={cat} className="grid gap-[22px] md:grid-cols-3">
         {cols.map((col, ci) => (
           <div key={ci} className="flex flex-col gap-[22px]">

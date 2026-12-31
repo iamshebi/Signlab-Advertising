@@ -147,7 +147,7 @@ export function Industries() {
 }
 
 export function WhyPanel() {
-  const pics = ["chickees", "signlab-brochure", "uaqu-rollup", "battot-menu"];
+  const pics = ["chickees", "signlab-brochure", "uaqu-rollup", "battot-cover"];
   const picAlt = ["Chickees Restaurant shopfront graphics by Signlab", "Signlab company profile brochure", "Umm Al Quwain University roll-up stand", "Battot Cafe menu designed and printed by Signlab"];
   return (
     <section className="p-2.5 md:p-4">
